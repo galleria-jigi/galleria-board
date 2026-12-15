@@ -792,6 +792,7 @@
       sha256Hex(SALT + value).then(function (hex) {
         if (hex === EXPECT) {
           try { localStorage.setItem(AUTH_KEY, hex); } catch (e) {}
+          try { input.value = ""; } catch (e) {}
           unlock();
         } else {
           btn.disabled = false;
