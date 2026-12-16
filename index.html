@@ -1562,6 +1562,8 @@
     } else if (state.expo && state.expo.items && state.expo.items.length) {
       pushExpo();
     }
+    /* 시트를 불러오는 사이에 전시회 일정표를 열어 둔 경우에도 안내문·목록을 지금 상태로 맞춥니다. */
+    if (ui.expo && !ui.expo.formOpen) renderExpoModal();
     /* 이 브라우저에는 있는데 시트에는 아직 없는 계획표는 올려 둡니다. */
     DEPTS.forEach(function (d) {
       var lp = state.plans[d];
