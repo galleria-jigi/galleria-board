@@ -538,6 +538,7 @@
   .ex-g{flex:0 0 auto;font-size:9.5px;font-weight:750;letter-spacing:.02em;border-radius:5px;padding:1px 5px;background:#EDEFF2;color:#5B6472}
   .ex-g.g1{background:#EAE7FD;color:#5B21B6}
   .ex-g.g2{background:#E7F3FB;color:#0E6E9B}
+  .ex-g.g3{background:#FBEFD9;color:#8A5A0B}
   .ex-name{font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.4}
   .ex-meta{display:flex;flex-wrap:wrap;gap:9px;font-size:11px;color:var(--muted);line-height:1.5}
   .ex-items,.ex-memo{margin:0;font-size:11.5px;line-height:1.55;color:var(--muted)}
@@ -3044,7 +3045,8 @@
       { id: "ex10", group: "2군", name: "카페&베이커리페어 시즌1 (5월)", start: "2027-05-27", end: "2027-05-30", venue: "킨텍스", items: "카페 소모품 · 테이크아웃 용품", memo: "여름 시즌 컵·홀더 사양 비교", link: "" },
       { id: "ex11", group: "2군", name: "2027 부산커피쇼", start: "2027-06-23", end: "2027-06-26", venue: "부산 벡스코 제1전시장", items: "카페 산업 전반, 용기·포장", memo: "영남권 최대 카페 산업전 — 지방 거래처 동향", link: "" },
       { id: "ex12", group: "2군", name: "카페디저트페어 (8월)", start: "2027-08-05", end: "2027-08-08", venue: "킨텍스", items: "커피·음료·디저트·베이커리, 홈카페 용품", memo: "가을 세트 기획 전 시즌 용품·굿즈 확인", link: "" },
-      { id: "ex13", group: "2군", name: "카페&베이커리페어 시즌2 (11월)", start: "2027-11-04", end: "2027-11-07", venue: "킨텍스", items: "시즌 용품 · 카페 트렌드", memo: "하반기 시즌 세트·연말 소재 확인", link: "" }
+      { id: "ex13", group: "2군", name: "카페&베이커리페어 시즌2 (11월)", start: "2027-11-04", end: "2027-11-07", venue: "킨텍스", items: "시즌 용품 · 카페 트렌드", memo: "하반기 시즌 세트·연말 소재 확인", link: "" },
+      { id: "ex14", group: "참고", name: "2027 호텔페어", start: "2027-01-20", end: "2027-01-22", venue: "코엑스 D홀", items: "호텔 F&B(음료·식품용기) · K-PB상품 · 어메니티·소모품", memo: "사전등록 무료(1/19 마감, 현장 20,000원) — 호텔 납품용 종이컵·홀더·객실/F&B 비품 사례 파악", link: "https://hotelfair.co.kr/" }
     ];
   }
 
@@ -3074,7 +3076,7 @@
   function defaultExpo() {
     return normalizeExpo({
       title: "2027년 카페·포장·인쇄 전시회 일정표",
-      note: "2026-12-09 기준 주최 측 공식 발표 일정 · 참관·시장조사용 (1군 6건 · 2군 7건)",
+      note: "2026-12-16 기준 주최 측 공식 발표 일정 · 참관·시장조사용 (1군 6건 · 2군 7건 · 참고 1건)",
       items: expoSeed()
     });
   }
@@ -3146,7 +3148,7 @@
 
   function expoRowHTML(it) {
     var dd = expoDday(it);
-    var gcls = it.group === "1군" ? " g1" : it.group === "2군" ? " g2" : "";
+    var gcls = it.group === "1군" ? " g1" : it.group === "2군" ? " g2" : it.group === "참고" ? " g3" : "";
     return '<li class="ex-row" data-exid="' + esc(it.id) + '">' +
       '<div class="ex-when">' +
         '<b>' + esc(expoMonthText(it)) + "</b>" +
@@ -3186,7 +3188,7 @@
       for (var i = 0; i < ex.items.length; i++) if (ex.items[i].id === ui.expo.editId) it = ex.items[i];
     }
     it = it ? normalizeExpoItem(it) : normalizeExpoItem({ group: "1군" });
-    var groups = ["1군", "2군", "기타"];
+    var groups = ["1군", "2군", "참고", "기타"];
     var gopts = groups.map(function (g) {
       return '<option value="' + esc(g) + '"' + (g === it.group ? " selected" : "") + ">" + esc(g) + "</option>";
     }).join("");
@@ -3214,10 +3216,11 @@
     if (!ui.expo) return;
     var ex = expoOf();
     var all = expoSorted(ex.items);
-    var g1 = 0, g2 = 0;
-    all.forEach(function (it) { if (it.group === "1군") g1++; else if (it.group === "2군") g2++; });
-    var chips = ["전체", "1군", "2군"].map(function (g) {
-      var n = g === "전체" ? all.length : g === "1군" ? g1 : g2;
+    var gcount = { "1군": 0, "2군": 0, "참고": 0 };
+    all.forEach(function (it) { gcount[it.group] = (gcount[it.group] || 0) + 1; });
+    var g1 = gcount["1군"], g2 = gcount["2군"], g3 = gcount["참고"];
+    var chips = ["전체", "1군", "2군", "참고"].map(function (g) {
+      var n = g === "전체" ? all.length : (gcount[g] || 0);
       var on = (ui.expo.group || "전체") === g;
       return '<button class="ex-chip' + (on ? " on" : "") + '" data-act="expo-filter" data-group="' + esc(g) + '" aria-pressed="' + on + '">' + esc(g) + '<span class="n">' + n + "</span></button>";
     }).join("");
@@ -3262,19 +3265,21 @@
             '<p class="ex-sum"><b>총 ' + all.length + "건</b>" +
               (g1 ? '<span class="sep">·</span> 1군 <b>' + g1 + "</b>" : "") +
               (g2 ? '<span class="sep">·</span> 2군 <b>' + g2 + "</b>" : "") +
+              (g3 ? '<span class="sep">·</span> 참고 <b>' + g3 + "</b>" : "") +
               (monthLine ? '<span class="sep">·</span> ' + esc(monthLine) : "") +
               (ex.note ? '<span class="sep">·</span> ' + esc(ex.note) : "") +
             "</p>" +
             (ui.expo.formOpen ? expoFormHTML() : "") +
             rows +
             warn +
-            '<p class="ex-note">※ 일정·장소는 2026-12-09 기준 공식 발표 내용입니다. 개최 2~3주 전 주최 측 공지로 다시 확인하세요.<br>' +
-              "※ KOREA PACK은 2028년 개최라 2027년은 4월 ESG PACK, 8월 K-PRINT로 대체합니다. 디자인 전문 전시회는 이 목록에서 뺐습니다.</p>" +
+            '<p class="ex-note">※ 일정·장소는 2026-12-16 기준 공식 발표 내용입니다. 개최 2~3주 전 주최 측 공지로 다시 확인하세요.<br>' +
+              "※ KOREA PACK은 2028년 개최라 2027년은 4월 ESG PACK, 8월 K-PRINT로 대체합니다. 디자인 전문 전시회는 이 목록에서 뺐습니다.<br>" +
+              "※ 1군은 꼭 참관할 핵심 전시회, 2군은 시즌 보조 전시회, 참고는 호텔·F&amp;B처럼 납품처와 맞닿은 인접 산업 사례 참고용입니다.</p>" +
           "</div>" +
           '<div class="pm-foot">' +
             '<span class="st" id="expoHint">' + esc(expoStatusText()) + "</span>" +
             '<span style="display:flex;gap:8px;flex-wrap:wrap">' +
-              '<button class="btn btn-sm" data-act="expo-defaults">기본 13선으로 되돌리기</button>' +
+              '<button class="btn btn-sm" data-act="expo-defaults">기본 14선으로 되돌리기</button>' +
               '<button class="btn btn-dark btn-sm" data-act="close-modal">닫기</button>' +
             "</span>" +
           "</div>" +
@@ -3353,12 +3358,12 @@
 
   function resetExpoDefaults() {
     var ex = expoOf();
-    if (!confirm("2027년 카페·포장·인쇄 전시회 13선으로 되돌릴까요?\n직접 추가하거나 고친 일정은 사라집니다.")) return;
+    if (!confirm("2027년 카페·포장·인쇄·호텔 전시회 14선으로 되돌릴까요?\n직접 추가하거나 고친 일정은 사라집니다.")) return;
     ex.items = expoSorted(expoSeed().map(normalizeExpoItem));
     if (ui.expo) { ui.expo.editId = null; ui.expo.formOpen = false; }
     markExpo();
     renderExpoModal();
-    toast("기본 13선으로 되돌렸어요.");
+    toast("기본 14선으로 되돌렸어요.");
   }
 
   /* 시트 저장 — '연간계획' 탭의 department 칸에 EXPO_DEPT 키로 한 줄을 씁니다. */
