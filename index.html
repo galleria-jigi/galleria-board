@@ -557,6 +557,93 @@
   .ex-form textarea{min-height:52px}
   .ex-form .ex-actions{display:flex;justify-content:flex-end;gap:6px}
   .ex-note{font-size:11px;color:var(--muted-2);line-height:1.65;margin:0}
+  .ex-row.ex-hit{box-shadow:0 0 0 2px #F2B45E;background:#FFFBF2}
+
+  /* ── 일정·캘린더 (월간 캘린더 탭) ───────────── */
+  .sc-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .sc-nav{display:flex;align-items:center;gap:6px}
+  .sc-ym{font-size:16px;font-weight:750;letter-spacing:-.02em;color:var(--ink);min-width:104px;text-align:center;font-variant-numeric:tabular-nums}
+  .sc-nbtn{width:30px;height:30px;border-radius:8px;border:1px solid #D6DAE1;background:#fff;font-size:15px;line-height:1;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center}
+  .sc-nbtn:hover{border-color:var(--ink);color:var(--ink)}
+  .sc-legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--muted);align-items:center}
+  .sc-lg{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  .sc-lg i{width:8px;height:8px;border-radius:3px;display:inline-block;flex:0 0 auto}
+  .sc-upcoming{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:8px 10px;border:1px solid #F2E2BC;background:#FFFBF2;border-radius:10px;font-size:11.5px;color:#8A5B0B}
+  .sc-upcoming>b{font-weight:700;white-space:nowrap}
+  .sc-ubtn{display:inline-flex;align-items:center;gap:4px;height:25px;padding:0 8px;border-radius:7px;background:#fff;border:1px solid #EBD9AE;font-size:11.5px;font-weight:650;color:#7A4E08;white-space:nowrap}
+  .sc-ubtn:hover{border-color:#D9BF85;background:#FFF6E2}
+  .sc-ubtn i{font-style:normal;font-weight:600;color:#A0742B;font-variant-numeric:tabular-nums}
+  .cal-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .cal-dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:#F7F8FA;border-bottom:1px solid var(--line-soft)}
+  .cal-dow span{height:28px;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+  .cal-dow span.sun{color:#C2410C}
+  .cal-dow span.sat{color:#1D4ED8}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+  .cal-cell{
+    position:relative;min-height:92px;padding:5px 5px 6px;border-right:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+    display:flex;flex-direction:column;gap:3px;min-width:0;cursor:pointer;background:#fff;transition:background .12s;
+  }
+  .cal-cell:nth-child(7n){border-right:0}
+  .cal-cell:hover{background:#FAFBFC}
+  .cal-cell.is-out{background:#FBFBFC}
+  .cal-cell.is-sel{background:#F2F5FB;box-shadow:inset 0 0 0 1.5px #3B5BDB}
+  .cal-dn{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:7px;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;color:var(--ink-2);align-self:flex-start}
+  .cal-cell.sun .cal-dn{color:#C2410C}
+  .cal-cell.sat .cal-dn{color:#1D4ED8}
+  .cal-cell.is-today .cal-dn{background:var(--ink);color:#fff}
+  .cal-cell.is-out .cal-dn{opacity:.42}
+  .cal-evs{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .cal-chip{
+    display:flex;align-items:center;gap:3px;min-width:0;max-width:100%;height:19px;padding:0 5px;border-radius:5px;
+    font-size:10.5px;font-weight:650;line-height:1;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-align:left;
+  }
+  .cal-chip .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .cal-chip .tm{font-weight:600;opacity:.75;font-variant-numeric:tabular-nums;flex:0 0 auto}
+  .cal-chip:hover{filter:brightness(.97)}
+  .c-meet{background:#EEF2FF;color:#3730A3}
+  .c-task{background:#EEF1F5;color:#334155}
+  .c-task.d0{background:#EEF2FF;color:#4338CA}
+  .c-task.d1{background:#E6F7F3;color:#0F766E}
+  .c-task.d2{background:#FFF4E5;color:#B45309}
+  .c-task.d3{background:#F5ECFF;color:#7E22CE}
+  .c-task.is-hold{opacity:.6}
+  .c-expo{background:#FFF3E0;color:#9A4A06;border:1px solid #F6DDB8}
+  .c-cal{color:#fff}
+  .c-cal.cat-meet{background:#4F46E5}
+  .c-cal.cat-off{background:#0E8A6B}
+  .c-cal.cat-out{background:#C2570C}
+  .c-cal.cat-etc{background:#5B6472}
+  .cal-more{font-size:10px;font-weight:700;color:var(--muted);padding-left:3px}
+  .sc-sec{display:flex;flex-direction:column;gap:7px}
+  .sc-sec>h3{font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:.005em}
+  .sc-dayh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .sc-dayh h3{font-size:13px;font-weight:750;color:var(--ink);display:flex;align-items:center;gap:6px}
+  .sc-dayh h3 .tdy{font-size:10px;font-weight:750;border-radius:5px;padding:1px 5px;background:var(--ink);color:#fff}
+  .sc-evlist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+  .sc-ev{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line-soft);border-radius:9px;background:#FCFCFD;font-size:12px;min-width:0}
+  .sc-ev .tag{flex:0 0 auto;display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:5px;font-size:10.5px;font-weight:750;white-space:nowrap}
+  .sc-ev .tag.cat-meet{background:#E0E7FF;color:#3730A3}
+  .sc-ev .tag.cat-off{background:#D9F5EC;color:#0E6B55}
+  .sc-ev .tag.cat-out{background:#FDEBD9;color:#9A4508}
+  .sc-ev .tag.cat-etc{background:#E9ECF1;color:#4B5563}
+  .sc-ev .tag.tg-meet{background:#EEF2FF;color:#3730A3}
+  .sc-ev .tag.tg-task{background:#F1F4F8;color:#334155}
+  .sc-ev .tag.tg-expo{background:#FFF3E0;color:#9A4A06}
+  .sc-ev .evmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .sc-ev .evmain b{font-size:12.5px;font-weight:650;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sc-ev .evmain span{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sc-ev .evact{flex:0 0 auto;display:flex;gap:2px;align-items:center}
+  .sc-ev .evact .fbtn{height:24px;padding:0 7px;font-size:11.5px;font-weight:600;color:var(--muted);border-radius:6px;display:inline-flex;align-items:center;white-space:nowrap}
+  .sc-ev .evact .fbtn:hover{background:#EDF0F4;color:var(--ink)}
+  .sc-ev .evact .fbtn.danger:hover{background:#FEF2F2;color:var(--red)}
+  .sc-form{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#FAFBFC;display:flex;flex-direction:column;gap:8px}
+  .sc-form .sc-frow{display:grid;grid-template-columns:104px 1fr 1fr 112px;gap:8px}
+  .sc-form .f{gap:4px}
+  .sc-form input,.sc-form select,.sc-form textarea{font-size:12.5px;padding:7px 9px}
+  .sc-form input[type=time]{width:100%;background:#fff;border:1px solid var(--line);border-radius:9px;color:var(--ink);outline:none}
+  .sc-form input[type=time]:focus{border-color:#AEB6C2;box-shadow:0 0 0 3px rgba(20,24,29,.05)}
+  .sc-form .sc-actions{display:flex;justify-content:flex-end;gap:6px}
+  .sc-empty{font-size:11.5px;color:var(--muted-2);padding:6px 2px;line-height:1.65}
 
   /* ── NEW(아직 확인하지 않은 소식) 표시 ─────── */
   .b-tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
@@ -681,6 +768,26 @@
     .ex-dday{margin-top:0}
     .ex-act{flex-direction:row;align-items:center;justify-content:flex-end;gap:4px;width:100%;border-top:1px solid var(--line-soft);padding-top:6px}
     .ex-form .ex-frow,.ex-form .ex-frow3{grid-template-columns:1fr}
+    .sc-ym{font-size:14px;min-width:88px}
+    .sc-legend{font-size:10.5px;gap:3px 8px}
+    .schedmodal .pm-head .pm-hint{display:none}
+    .sc-upcoming{padding:7px 8px;font-size:11px}
+    .sc-ubtn{font-size:11px}
+    .sc-upcoming .sc-ubtn:nth-of-type(n+3){display:none}
+    .cal-dow span{height:24px;font-size:10.5px}
+    .cal-cell{min-height:58px;padding:3px 3px 4px;gap:2px}
+    .cal-dn{font-size:11px;min-width:18px;height:18px;border-radius:6px;padding:0 3px}
+    .cal-evs{flex-direction:row;flex-wrap:wrap;gap:3px;align-items:center}
+    .cal-chip{width:7px;min-width:7px;height:7px;padding:0;border-radius:99px;font-size:0;color:transparent;flex:0 0 auto}
+    .cal-chip .tx,.cal-chip .tm{display:none}
+    .cal-chip.c-meet{background:#4F46E5}
+    .cal-chip.c-task{background:#64748B}
+    .cal-chip.c-expo{width:auto;height:12px;border:0;background:transparent;font-size:11px;color:inherit}
+    .cal-chip.c-expo::before{content:"🎪";font-size:11px;line-height:1}
+    .cal-more{display:none}
+    .sc-form .sc-frow{grid-template-columns:1fr 1fr}
+    .sc-ev{flex-wrap:wrap;gap:6px}
+    .sc-ev .evact{width:100%;justify-content:flex-end}
     .frow{flex-wrap:wrap;gap:6px}
     .frow .facts{width:100%;justify-content:flex-end}
     .m-frow .facts .fbtn{padding:0 5px}
@@ -880,7 +987,7 @@
         <button class="btn btn-icon" id="btnMore" aria-label="더 보기" aria-haspopup="true" aria-expanded="false">⋯</button>
         <div class="pop" id="morePop" hidden>
           <button data-act="open-plans">📅 연간업무계획표</button>
-          <button data-act="open-expo">🎪 전시회 일정표</button>
+          <button data-act="open-schedule">📆 일정·캘린더</button>
           <hr>
           <button data-act="auto-toggle" id="autoToggle" aria-pressed="true">자동 새로고침 켜짐</button>
           <p class="pop-note" id="autoNote">시트를 90초마다 조용히 확인</p>
@@ -1152,8 +1259,8 @@
   }
 
   /* ── 상태 ─────────────────────────────────── */
-  var state = { tasks: [], plans: {}, expo: null, filter: "전체", deptFilter: "전체", personFilter: "전체", q: "", author: "이선아", mode: "working" };
-  var ui = { imgIndex: {}, refFormOpen: false, lb: null, lastView: "", plan: null, planLinkOpen: false, expo: null };
+  var state = { tasks: [], plans: {}, expo: null, cal: null, filter: "전체", deptFilter: "전체", personFilter: "전체", q: "", author: "이선아", mode: "working" };
+  var ui = { imgIndex: {}, refFormOpen: false, lb: null, lastView: "", plan: null, planLinkOpen: false, expo: null, sched: null };
 
   /* ── NEW(아직 확인하지 않은 소식) ───────────────
      읽음 상태는 이 브라우저(localStorage)에만 저장합니다. 그래서 다른 사람 PC에서
@@ -1362,7 +1469,7 @@
   }
   /* 입력 중이거나 다른 화면을 보고 있으면 자동 새로고침을 건너뜁니다. */
   function typingBusy() {
-    if (modalCtx || ui.plan || ui.expo || preview || ui.lb) return true;
+    if (modalCtx || ui.plan || ui.sched || ui.expo || preview || ui.lb) return true;
     if (parseRoute().view !== "board") return true;
     var ae = document.activeElement;
     if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT" || ae.isContentEditable)) return true;
@@ -1529,6 +1636,7 @@
   function applyPlansFromSheet(res) {
     var sheetDepts = {};
     var expoRow = null;
+    var calRow = null;
     if (Array.isArray(res && res.annualPlans)) {
       plansSupported = true;
       /* 예전 부서 표기("CS") 행과 새 표기("접수") 행이 시트에 같이 있으면 새 표기 행을 남깁니다. */
@@ -1538,8 +1646,11 @@
         return la - lb;
       });
       planRows.forEach(function (raw) {
-        /* 전시회 일정표는 부서 계획표가 아니므로 따로 받습니다(공유 키: 전시회일정표). */
-        if (String((raw && (raw.dept || raw.department)) || "").trim().toLowerCase() === EXPO_DEPT.toLowerCase()) { expoRow = raw; return; }
+        /* 전시회 일정표 · 내부 캘린더는 부서 계획표가 아니므로 따로 받습니다
+           (공유 키: 전시회일정표 / 내부캘린더). 부서 계획표 로직으로 흘려\n           보내면 normDept 가 알 수 없는 부서를 '디자인'으로 바꿔 계획표를 덮어씁니다. */
+        var depKey = String((raw && (raw.dept || raw.department)) || "").trim();
+        if (depKey.toLowerCase() === EXPO_DEPT.toLowerCase()) { expoRow = raw; return; }
+        if (depKey.toLowerCase() === CAL_DEPT.toLowerCase()) { calRow = raw; return; }
         var np = normalizePlan(raw);
         var local = state.plans[np.dept];
         if (local && Array.isArray(local.files)) {
@@ -1559,12 +1670,19 @@
       var se = expoFromRow(expoRow);
       if (se.items.length || se.title) state.expo = se;
       persistLocal();
-      if (ui.expo && !ui.expo.formOpen) renderExpoModal();
     } else if (state.expo && state.expo.items && state.expo.items.length) {
       pushExpo();
     }
-    /* 시트를 불러오는 사이에 전시회 일정표를 열어 둔 경우에도 안내문·목록을 지금 상태로 맞춥니다. */
-    if (ui.expo && !ui.expo.formOpen) renderExpoModal();
+    /* 내부 캘린더도 같은 방식 — 시트에 '내부캘린더' 줄이 있으면 그 내용을 따르고, 없으면 이 브라우저의 일정을 올려 둡니다. */
+    if (calRow) {
+      state.cal = calFromRow(calRow);
+      persistLocal();
+    } else if (state.cal && state.cal.items && state.cal.items.length) {
+      pushCal();
+    }
+    /* 시트를 불러오는 사이에 일정·캘린더를 열어 둔 경우에도 목록·달력을 지금 상태로 맞춥니다.
+       (syncLoad 가 tasks 를 반영한 뒤에 다시 그리도록 한 박자 뒤에 호출) */
+    refreshSchedModalIfOpen();
     /* 이 브라우저에는 있는데 시트에는 아직 없는 계획표는 올려 둡니다. */
     DEPTS.forEach(function (d) {
       var lp = state.plans[d];
@@ -1724,9 +1842,11 @@
         if (d && Array.isArray(d.tasks)) state.tasks = d.tasks.map(normalize);
         if (d && d.plans && typeof d.plans === "object") state.plans = normalizePlans(d.plans);
         if (d && d.expo) state.expo = normalizeExpo(d.expo);
+        if (d && d.cal) state.cal = normalizeCal(d.cal);
       }
     } catch (e) {}
     if (!state.expo) state.expo = defaultExpo();
+    if (!state.cal) state.cal = calDefault();
     if (!state.tasks.length) state.tasks = seed();
     try {
       var p = JSON.parse(localStorage.getItem(PREF_KEY) || "{}");
@@ -1736,7 +1856,7 @@
 
   function persistLocal() {
     try {
-      localStorage.setItem(LS_KEY, JSON.stringify({ v: 3, savedAt: new Date().toISOString(), tasks: state.tasks, plans: state.plans, expo: state.expo }));
+      localStorage.setItem(LS_KEY, JSON.stringify({ v: 3, savedAt: new Date().toISOString(), tasks: state.tasks, plans: state.plans, expo: state.expo, cal: state.cal }));
       try { localStorage.setItem(PREF_KEY, JSON.stringify({ author: state.author })); } catch (e) {}
       return true;
     } catch (e) {
@@ -2084,7 +2204,7 @@
               '<button class="plan-open" data-act="open-plans" title="부서별 연간업무계획표를 띄워 보기"><span class="cal">📅</span> 연간업무계획표' +
                 (planNew ? '<i class="pnew" title="새로 바뀐 계획표가 있는 부서 ' + planNew + '곳">' + planNew + "</i>" : "") +
               "</button>" +
-              '<button class="plan-open" data-act="open-expo" title="전시회 일정표를 띄워 보기 · 보고 추가·수정하기"><span class="cal">🎪</span> 전시회 일정표</button>' +
+              '<button class="plan-open" data-act="open-schedule" title="월간 캘린더와 전시회 일정표를 한 번에 보기 · 내부 일정 추가·수정"><span class="cal">📆</span> 일정·캘린더</button>' +
             "</div>" +
           "</div>" +
         "</div>" +
@@ -3141,10 +3261,13 @@
     return "https://map.naver.com/p/search/" + encodeURIComponent(venue || "");
   }
 
-  function openExpoModal() {
+  function openSchedModal(tab) {
+    var t = (tab === "expo") ? "expo" : "cal";
+    ui.sched = { tab: t, ym: ymNow(), sel: todayISO(), calFormOpen: false, calEditId: null };
     ui.expo = { group: "전체", formOpen: false, editId: null };
-    renderExpoModal();
+    renderSchedModal();
   }
+  function openExpoModal() { openSchedModal("expo"); }
 
   function expoRowHTML(it) {
     var dd = expoDday(it);
@@ -3212,8 +3335,408 @@
     "</form>";
   }
 
-  function renderExpoModal() {
-    if (!ui.expo) return;
+  /* ── 일정·캘린더 통합 모달 ─────────────────────
+     탭 1 📆 월간 캘린더 · 탭 2 🎪 전시회 일정표.
+     · 매주 화 10:00 주간정기회의는 달력에 자동 고정 표시(저장하지 않음)
+     · 업무보드 작업 마감일(state.tasks[].due)과 전시회 일정(state.expo)을 달력에 자동 표시
+     · 내부 일정은 시트 '연간계획' 탭의 department="내부캘린더" 한 줄에 CAL_TAG JSON 으로 저장 */
+  var CAL_DEPT = "내부캘린더";
+  var CAL_TAG = "@@CAL_V1@@";
+  var CAL_CATS = ["회의", "연차", "외근", "기타"];
+  var CAL_CAT_CLASS = { "회의": "cat-meet", "연차": "cat-off", "외근": "cat-out", "기타": "cat-etc" };
+  var WD_LABEL = ["일", "월", "화", "수", "목", "금", "토"];
+  var WEEK_MEETING = { time: "10:00", title: "주간정기회의" };
+  var WEEK_MEETING_DAY = 2; /* 화요일 — 매주 이 날 오전 10시에 자동 고정 */
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function isoOfDay(y, m, d) { return y + "-" + pad2(m) + "-" + pad2(d); }
+  function calDefault() { return { title: "", note: "", items: [], updatedAt: "" }; }
+  function normalizeCalItem(it) {
+    it = it || {};
+    var cat = String(it.cat || "기타").trim();
+    if (CAL_CATS.indexOf(cat) < 0) cat = "기타";
+    var start = String(it.start || "").trim();
+    var end = String(it.end || "").trim();
+    var time = String(it.time || "").trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(start)) start = "";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(end)) end = "";
+    if (!/^\d{2}:\d{2}$/.test(time)) time = "";
+    if (!end || (start && end < start)) end = start;
+    return { id: String(it.id || uid()), cat: cat, title: String(it.title || "").trim(), start: start, end: end, time: time, memo: String(it.memo || "") };
+  }
+  function normalizeCal(x) {
+    x = x || {};
+    return {
+      title: String(x.title || ""),
+      note: String(x.note || ""),
+      items: (Array.isArray(x.items) ? x.items : []).map(normalizeCalItem).filter(function (it) { return it.title && it.start; }),
+      updatedAt: String(x.updatedAt || "")
+    };
+  }
+  function calOf() {
+    if (!state.cal) state.cal = calDefault();
+    if (!Array.isArray(state.cal.items)) state.cal.items = [];
+    return state.cal;
+  }
+  function calSorted(list) {
+    return (list || []).slice().sort(function (a, b) {
+      var ka = a.start || "9999-12-31", kb = b.start || "9999-12-31";
+      if (ka !== kb) return ka < kb ? -1 : 1;
+      var ta = a.time || "99:99", tb = b.time || "99:99";
+      if (ta !== tb) return ta < tb ? -1 : 1;
+      return String(a.title).localeCompare(String(b.title));
+    });
+  }
+  function calFromRow(raw) {
+    var note = String((raw && raw.note) || "");
+    var i = note.indexOf(CAL_TAG);
+    if (i >= 0) {
+      try {
+        var d = JSON.parse(note.slice(i + CAL_TAG.length));
+        return normalizeCal({ title: d.title || (raw && raw.title) || "", note: d.note || "", items: d.items || [], updatedAt: (raw && raw.updatedAt) || "" });
+      } catch (e) { /* 아래에서 빈 캘린더로 */ }
+    }
+    return calDefault();
+  }
+  function calForServer(cal) {
+    return {
+      dept: CAL_DEPT,
+      title: cal.title || "내부 캘린더",
+      note: CAL_TAG + JSON.stringify({ title: cal.title || "내부 캘린더", note: cal.note || "", items: cal.items || [] }),
+      files: [],
+      links: []
+    };
+  }
+  function calStatusText() {
+    if (!sync.on) return "이 브라우저에 저장 중";
+    if (!plansSupported) return "이 브라우저에 저장 중 · 시트 연간계획 탭은 새 .gs 배포 후";
+    return "구글 시트 연간계획 탭(내부캘린더)과 함께 저장";
+  }
+  function pushCal() {
+    if (!sync.on) return Promise.resolve();
+    var cal = calOf();
+    return apiPost({ action: "saveAnnualPlan", plan: calForServer(cal) }).then(function (res) {
+      if (!res || res.ok !== true) throw new Error((res && res.error) || "저장 실패");
+      plansSupported = true;
+      sync.status = "online";
+      renderSyncState("일정 저장됨");
+      var h = document.getElementById("calHint");
+      if (h && ui.sched) h.textContent = calStatusText();
+      return res;
+    }).catch(function (e) {
+      sync.status = "error";
+      renderSyncState();
+      var h2 = document.getElementById("calHint");
+      if (h2 && ui.sched) h2.textContent = "시트에 저장하지 못함 · 이 브라우저에 저장됨";
+      toast(gasActionMissing(e)
+        ? "구글 시트에 연간계획 탭이 아직 없어요 · 새 .gs를 배포하면 내부 일정도 시트에 저장돼요 (지금은 이 브라우저에 저장됨)"
+        : "내부 일정을 구글 시트에 저장하지 못했어요 · " + e.message + " (이 브라우저에는 저장됨)");
+    });
+  }
+  function markCal() {
+    var cal = calOf();
+    cal.updatedAt = new Date().toISOString();
+    persistLocal();
+    var h = document.getElementById("calHint");
+    if (h) h.textContent = sync.on ? "저장하는 중…" : "이 브라우저에 저장됨";
+    if (sync.on) pushCal();
+  }
+
+  function ymNow() { var d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1); }
+  function ymOf(iso) { return /^\d{4}-\d{2}/.test(String(iso || "")) ? String(iso).slice(0, 7) : ymNow(); }
+  function ymParts(ym) { var p = String(ym || "").split("-"); return { y: +p[0] || new Date().getFullYear(), m: +p[1] || (new Date().getMonth() + 1) }; }
+  function shiftYm(ym, delta) { var p = ymParts(ym); var d = new Date(p.y, p.m - 1 + delta, 1); return d.getFullYear() + "-" + pad2(d.getMonth() + 1); }
+  function shiftISO(iso, n) { var d = parseDay(iso); if (!d) return iso; d.setDate(d.getDate() + n); return ymd(d); }
+  function isoWd(iso) { var p = parseDay(iso); return p ? p.getDay() : 0; }
+  function dayLabel(iso) {
+    var p = parseDay(iso);
+    if (!p) return "";
+    return (p.getMonth() + 1) + "월 " + p.getDate() + "일 (" + WD_LABEL[p.getDay()] + ")";
+  }
+  function inISO(iso, start, end) { return !!start && iso >= start && iso <= (end || start); }
+  function expoShortWhen(it) {
+    var s = it.start || "", e = it.end || it.start || "";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return "일정 미정";
+    var a = (+s.slice(5, 7)) + "." + s.slice(8, 10);
+    var b = (+e.slice(5, 7)) + "." + e.slice(8, 10);
+    return a === b ? a : a + "~" + b;
+  }
+
+  /* 하루치 일정 — 고정 주간회의 · 내부 일정 · 업무 마감일 · 전시회 */
+  function calEntries(iso) {
+    var out = [];
+    if (isoWd(iso) === WEEK_MEETING_DAY) out.push({ kind: "meeting", time: WEEK_MEETING.time, title: WEEK_MEETING.title });
+    calSorted(calOf().items).forEach(function (it) {
+      if (it.start && inISO(iso, it.start, it.end)) out.push({ kind: "cal", item: it });
+    });
+    (state.tasks || []).forEach(function (t) {
+      if (t && t.due === iso && t.status !== "완료") out.push({ kind: "task", task: t });
+    });
+    expoSorted(expoOf().items).forEach(function (it) {
+      if (it.start && inISO(iso, it.start, it.end)) out.push({ kind: "expo", expo: it });
+    });
+    return out;
+  }
+
+  function calChipHTML(en) {
+    if (en.kind === "meeting") {
+      return '<span class="cal-chip c-meet" title="매주 화요일 ' + WEEK_MEETING.time + " " + WEEK_MEETING.title + '"><span class="tx">' + WEEK_MEETING.title + '</span><span class="tm">' + WEEK_MEETING.time + "</span></span>";
+    }
+    if (en.kind === "cal") {
+      var it = en.item;
+      var cc = CAL_CAT_CLASS[it.cat] || "cat-etc";
+      return '<span class="cal-chip c-cal ' + cc + '" title="' + esc(it.cat + " · " + it.title + (it.time ? " " + it.time : "")) + '">' +
+        '<span class="tx">' + esc(it.title) + "</span>" + (it.time ? '<span class="tm">' + esc(it.time) + "</span>" : "") + "</span>";
+    }
+    if (en.kind === "task") {
+      var t = en.task;
+      var dc = DEPT_CLASS[normDept(t.dept)] || "d0";
+      return '<button type="button" class="cal-chip c-task ' + dc + (t.status === "보류" ? " is-hold" : "") + '" data-act="cal-task" data-id="' + esc(t.id) + '" title="' + esc("업무 마감 · " + normDept(t.dept) + " · " + t.title + " (" + t.status + ")") + '">' +
+        '<span class="tx">' + esc(t.title) + "</span></button>";
+    }
+    var ex = en.expo;
+    return '<button type="button" class="cal-chip c-expo" data-act="cal-expo" data-id="' + esc(ex.id) + '" title="' + esc("전시회 · " + ex.name + " (" + expoWhen(ex) + ")") + '">' +
+      '<span class="tx">🎪 ' + esc(ex.name) + "</span></button>";
+  }
+
+  function calCellHTML(iso, ym, sel, today) {
+    var p = parseDay(iso);
+    if (!p) return "";
+    var out = ymOf(iso) !== ym;
+    var wd = p.getDay();
+    var evs = calEntries(iso);
+    var shown = evs.slice(0, 3);
+    var more = evs.length - shown.length;
+    return '<div class="cal-cell' + (out ? " is-out" : "") + (iso === sel ? " is-sel" : "") + (iso === today ? " is-today" : "") +
+      (wd === 0 ? " sun" : wd === 6 ? " sat" : "") + '" role="button" tabindex="0" data-act="cal-day" data-date="' + esc(iso) + '" aria-label="' + esc(dayLabel(iso) + (evs.length ? " · 일정 " + evs.length + "개" : "")) + '">' +
+      '<span class="cal-dn">' + p.getDate() + "</span>" +
+      '<span class="cal-evs">' + shown.map(calChipHTML).join("") + (more > 0 ? '<span class="cal-more">+' + more + "</span>" : "") + "</span>" +
+      "</div>";
+  }
+
+  function calUpcomingHTML(today) {
+    var list = expoSorted(expoOf().items).filter(function (it) {
+      return it.start && (it.end || it.start) >= today;
+    }).slice(0, 3);
+    if (!list.length) return "";
+    return '<div class="sc-upcoming"><b>🎪 다가오는 전시회</b>' + list.map(function (it) {
+      var dd = expoDday(it);
+      return '<button type="button" class="sc-ubtn" data-act="cal-expo" data-id="' + esc(it.id) + '" title="' + esc(it.name + " · " + expoWhen(it)) + '">' +
+        "🎪 " + esc(it.name) + " <i>" + esc(expoShortWhen(it)) + (dd && dd.text ? " · " + esc(dd.text) : "") + "</i></button>";
+    }).join("") + "</div>";
+  }
+
+  function calDayRowHTML(en) {
+    if (en.kind === "meeting") {
+      return '<li class="sc-ev"><span class="tag tg-meet">매주 화</span>' +
+        '<div class="evmain"><b>' + WEEK_MEETING.time + " " + WEEK_MEETING.title + "</b>" +
+        "<span>매주 화요일 오전 10시 · 자동 고정 일정</span></div></li>";
+    }
+    if (en.kind === "cal") {
+      var it = en.item;
+      var cc = CAL_CAT_CLASS[it.cat] || "cat-etc";
+      var range = (it.end && it.end !== it.start) ? " · " + it.start + " ~ " + it.end : "";
+      return '<li class="sc-ev"><span class="tag ' + cc + '">' + esc(it.cat) + "</span>" +
+        '<div class="evmain"><b>' + esc(it.title) + "</b>" +
+        "<span>" + (it.time ? esc(it.time) + " · " : "") + "내부 일정" + range + (it.memo ? " · " + esc(it.memo) : "") + "</span></div>" +
+        '<div class="evact">' +
+          '<button type="button" class="fbtn" data-act="cal-edit" data-id="' + esc(it.id) + '">수정</button>' +
+          '<button type="button" class="fbtn danger" data-act="cal-del" data-id="' + esc(it.id) + '">삭제</button>' +
+        "</div></li>";
+    }
+    if (en.kind === "task") {
+      var t = en.task;
+      return '<li class="sc-ev"><span class="tag tg-task">업무 마감</span>' +
+        '<div class="evmain"><b>' + esc(t.title) + "</b>" +
+        "<span>" + esc(normDept(t.dept)) + " · " + esc(t.status) + (t.assignee ? " · " + esc(t.assignee) : "") + " · 목표일</span></div>" +
+        '<div class="evact"><button type="button" class="fbtn" data-act="cal-task" data-id="' + esc(t.id) + '">상세 보기 →</button></div></li>';
+    }
+    var ex = en.expo;
+    return '<li class="sc-ev"><span class="tag tg-expo">🎪 전시회</span>' +
+      '<div class="evmain"><b>' + esc(ex.name) + "</b>" +
+      "<span>" + (ex.venue ? esc(ex.venue) + " · " : "") + esc(expoWhen(ex)) + (ex.group ? " · " + esc(ex.group) : "") + "</span></div>" +
+      '<div class="evact"><button type="button" class="fbtn" data-act="cal-expo" data-id="' + esc(ex.id) + '">일정표에서 보기 →</button></div></li>';
+  }
+
+  function calFormHTML(prefillDate) {
+    var s = ui.sched || {};
+    var it = null;
+    if (s.calEditId) {
+      calOf().items.forEach(function (x) { if (x.id === s.calEditId) it = x; });
+    }
+    var editing = !!it;
+    it = it ? normalizeCalItem(it) : normalizeCalItem({ start: prefillDate || todayISO(), cat: "회의" });
+    var copts = CAL_CATS.map(function (c) {
+      return '<option value="' + esc(c) + '"' + (c === it.cat ? " selected" : "") + ">" + esc(c) + "</option>";
+    }).join("");
+    return '<form class="sc-form" id="calForm" autocomplete="off">' +
+      '<div class="sc-frow">' +
+        '<label class="f"><span>카테고리</span><select id="calCat">' + copts + "</select></label>" +
+        '<label class="f"><span>날짜 <i>필수</i></span><input id="calStart" type="date" value="' + esc(it.start) + '"></label>' +
+        '<label class="f"><span>종료일 <i>선택</i></span><input id="calEnd" type="date" value="' + esc(it.end && it.end !== it.start ? it.end : "") + '"></label>' +
+        '<label class="f"><span>시간 <i>선택</i></span><input id="calTime" type="time" value="' + esc(it.time) + '"></label>' +
+      "</div>" +
+      '<label class="f"><span>일정 이름 <i>필수</i></span><input id="calTitle" type="text" maxlength="60" placeholder="예) 오후 반차 · 거래처 미팅" value="' + esc(it.title) + '"></label>' +
+      '<label class="f"><span>메모 <i>선택</i></span><input id="calMemo" type="text" maxlength="120" placeholder="예) 오후 2시 본사 방문" value="' + esc(it.memo) + '"></label>' +
+      '<div class="sc-actions">' +
+        '<button type="button" class="btn btn-sm" data-act="cal-cancel">취소</button>' +
+        '<button type="button" class="btn btn-dark btn-sm" data-act="cal-save">' + (editing ? "수정 저장" : "추가") + "</button>" +
+      "</div></form>";
+  }
+
+  function calDayPanelHTML(iso) {
+    var s = ui.sched;
+    var today = todayISO();
+    if (!iso) {
+      var p = ymParts(s.ym || ymNow());
+      var days = new Date(p.y, p.m, 0).getDate();
+      var tue = 0, tasks = 0, exN = {}, calN = 0;
+      for (var d = 1; d <= days; d++) {
+        var dISO = isoOfDay(p.y, p.m, d);
+        if (isoWd(dISO) === WEEK_MEETING_DAY) tue++;
+        (state.tasks || []).forEach(function (t) { if (t.due === dISO && t.status !== "완료") tasks++; });
+        expoOf().items.forEach(function (it) { if (it.start && inISO(dISO, it.start, it.end)) exN[it.id] = true; });
+        calOf().items.forEach(function (it) { if (it.start && inISO(dISO, it.start, it.end)) calN++; });
+      }
+      return '<div class="sc-sec sc-daypanel"><h3>🗓 ' + p.y + "년 " + p.m + "월 한눈에</h3>" +
+        '<p class="ex-sum"><b>주간정기회의 ' + tue + "회</b><span class=\"sep\">·</span> 업무 마감 <b>" + tasks + "</b>건" +
+        '<span class="sep">·</span> 전시회 <b>' + Object.keys(exN).length + "</b>건" +
+        '<span class="sep">·</span> 내부 일정 <b>' + calN + "</b>건</p>" +
+        '<p class="sc-empty">날짜를 누르면 그날 일정을 확인하고 내부 일정을 추가·수정할 수 있어요.</p></div>';
+    }
+    var evs = calEntries(iso);
+    var head = '<div class="sc-dayh">' +
+      '<h3>📌 ' + esc(dayLabel(iso)) + (iso === today ? ' <span class="tdy">오늘</span>' : "") + "</h3>" +
+      '<button type="button" class="btn btn-sm" data-act="cal-new">＋ 이 날 일정 추가</button>' +
+      "</div>";
+    var form = s.calFormOpen ? calFormHTML(iso) : "";
+    var list = evs.length
+      ? evs.map(calDayRowHTML).join("")
+      : '<li class="sc-empty" style="list-style:none">이 날은 등록된 일정이 없어요. ＋ 이 날 일정 추가로 회의 · 연차 · 외근 등을 넣어 둘 수 있어요.</li>';
+    return '<div class="sc-sec sc-daypanel">' + head + form + '<ul class="sc-evlist">' + list + "</ul></div>";
+  }
+
+  /* 달력에서 날짜를 눌렀을 때, 그날 상세 패널이 모달 아래에 잘려 있으면 보이게 스크롤합니다. */
+  function revealCalDayPanel() {
+    setTimeout(function () {
+      var body = document.querySelector("#modalRoot .pm-body");
+      var panel = document.querySelector("#modalRoot .sc-daypanel");
+      if (!body || !panel) return;
+      var br = body.getBoundingClientRect(), pr = panel.getBoundingClientRect();
+      if (pr.bottom > br.bottom - 4) {
+        var top = body.scrollTop + (pr.top - br.top) - 8;
+        try { body.scrollTo({ top: top, behavior: "smooth" }); } catch (e) { body.scrollTop = top; }
+      }
+    }, 20);
+  }
+
+  function focusCalForm(scroll) {
+    setTimeout(function () {
+      var el = document.getElementById("calTitle");
+      if (!el) return;
+      try { if (scroll && el.scrollIntoView) el.scrollIntoView({ block: "center" }); } catch (e) {}
+      try { el.focus(); } catch (e) {}
+    }, 30);
+  }
+
+  function saveCalForm() {
+    if (!ui.sched) return;
+    var cal = calOf();
+    var title = expoFormVal("calTitle");
+    var start = expoFormVal("calStart");
+    var end = expoFormVal("calEnd");
+    var time = expoFormVal("calTime");
+    var cat = expoFormVal("calCat") || "기타";
+    if (CAL_CATS.indexOf(cat) < 0) cat = "기타";
+    if (!start) { toast("날짜를 골라 주세요."); var se = document.getElementById("calStart"); if (se) se.focus(); return; }
+    if (!title) { toast("일정 이름을 적어 주세요."); var te = document.getElementById("calTitle"); if (te) te.focus(); return; }
+    if (end && end < start) { toast("종료일이 시작일보다 빠릅니다. 날짜를 확인해 주세요."); var ee = document.getElementById("calEnd"); if (ee) ee.focus(); return; }
+    var rec = { id: ui.sched.calEditId || uid(), cat: cat, title: title, start: start, end: end || start, time: time, memo: expoFormVal("calMemo") };
+    var editing = !!ui.sched.calEditId;
+    var found = false;
+    cal.items = cal.items.map(function (x) { if (x.id === rec.id) { found = true; return rec; } return x; });
+    if (!found) cal.items.push(rec);
+    cal.items = calSorted(cal.items);
+    ui.sched.calFormOpen = false;
+    ui.sched.calEditId = null;
+    ui.sched.sel = rec.start;
+    ui.sched.ym = ymOf(rec.start);
+    markCal();
+    renderSchedModal();
+    toast(editing ? "일정을 고쳤어요." : "일정을 추가했어요." + (sync.on ? " (시트에 저장 중…)" : ""));
+  }
+
+  function editCalItem(id) {
+    if (!ui.sched) return;
+    ui.sched.calEditId = id || null;
+    ui.sched.calFormOpen = true;
+    renderSchedKeepScroll();
+    focusCalForm(true);
+  }
+
+  function deleteCalItem(id) {
+    if (!ui.sched) return;
+    var cal = calOf();
+    var it = null;
+    cal.items.forEach(function (x) { if (x.id === id) it = x; });
+    if (!it) return;
+    if (!confirm("이 일정을 지울까요?\n\n" + it.title + "\n" + dayLabel(it.start) + (it.time ? " " + it.time : ""))) return;
+    cal.items = cal.items.filter(function (x) { return x.id !== id; });
+    if (ui.sched.calEditId === id) { ui.sched.calEditId = null; ui.sched.calFormOpen = false; }
+    markCal();
+    renderSchedKeepScroll();
+    toast("일정을 지웠어요.");
+  }
+
+  function calBodyHTML() {
+    var s = ui.sched;
+    var today = todayISO();
+    var ym = s.ym || ymNow();
+    var p = ymParts(ym);
+    var first = new Date(p.y, p.m - 1, 1);
+    var offset = first.getDay();
+    var dim = new Date(p.y, p.m, 0).getDate();
+    var startIso = shiftISO(isoOfDay(p.y, p.m, 1), -offset);
+    var total = Math.ceil((offset + dim) / 7) * 7;
+    var cells = "";
+    for (var i = 0; i < total; i++) cells += calCellHTML(shiftISO(startIso, i), ym, s.sel, today);
+
+    var nav = '<div class="sc-toolbar">' +
+      '<div class="sc-nav">' +
+        '<button type="button" class="sc-nbtn" data-act="cal-prev" aria-label="이전 달">‹</button>' +
+        '<span class="sc-ym" id="calYm">' + p.y + "년 " + p.m + "월</span>" +
+        '<button type="button" class="sc-nbtn" data-act="cal-next" aria-label="다음 달">›</button>' +
+        '<button type="button" class="btn btn-sm" data-act="cal-today">오늘</button>' +
+      "</div>" +
+      '<div class="sc-legend">' +
+        '<span class="sc-lg"><i style="background:#4F46E5"></i>주간정기회의(화)</span>' +
+        '<span class="sc-lg"><i style="background:#64748B"></i>업무 마감일</span>' +
+        '<span class="sc-lg"><i style="background:#E08A1E"></i>🎪 전시회</span>' +
+        '<span class="sc-lg"><i style="background:#0E8A6B"></i>회의·연차·외근·기타(내부)</span>' +
+      "</div>" +
+    "</div>";
+
+    var dow = '<div class="cal-dow">' + WD_LABEL.map(function (w, idx) {
+      return '<span' + (idx === 0 ? ' class="sun"' : idx === 6 ? ' class="sat"' : "") + ">" + w + "</span>";
+    }).join("") + "</div>";
+
+    return nav + calUpcomingHTML(today) +
+      '<div class="cal-wrap">' + dow + '<div class="cal-grid" role="grid" aria-label="' + esc(p.y + "년 " + p.m + "월 달력") + '">' + cells + "</div></div>" +
+      calDayPanelHTML(s.sel);
+  }
+
+  function calFootHTML() {
+    return '<div class="pm-foot">' +
+      '<span class="st" id="calHint">' + esc(calStatusText()) + "</span>" +
+      '<span style="display:flex;gap:8px;flex-wrap:wrap">' +
+        '<button class="btn btn-sm" data-act="cal-new">＋ 일정 추가</button>' +
+        '<button class="btn btn-dark btn-sm" data-act="close-modal">닫기</button>' +
+      "</span>" +
+    "</div>";
+  }
+
+  function expoBodyHTML() {
+    if (!ui.expo) ui.expo = { group: "전체", formOpen: false, editId: null };
     var ex = expoOf();
     var all = expoSorted(ex.items);
     var gcount = { "1군": 0, "2군": 0, "참고": 0 };
@@ -3249,42 +3772,85 @@
       ? '<p class="pm-warn">구글 시트에 <b>연간계획</b> 탭이 아직 없어요. <b>디자인보드-구글시트-연동.gs</b> 새 버전을 배포하면 전시회 일정표도 시트에 함께 저장됩니다. 지금 넣은 일정은 이 브라우저에 저장돼요.</p>'
       : "";
 
+    return '' +
+      '<div class="ex-bar">' +
+        '<div class="ex-filters" role="group" aria-label="구분 선택">' + chips + "</div>" +
+        '<button class="btn btn-dark btn-sm" data-act="expo-new">＋ 전시회 추가</button>' +
+      "</div>" +
+      '<p class="ex-sum"><b>총 ' + all.length + "건</b>" +
+        (g1 ? '<span class="sep">·</span> 1군 <b>' + g1 + "</b>" : "") +
+        (g2 ? '<span class="sep">·</span> 2군 <b>' + g2 + "</b>" : "") +
+        (g3 ? '<span class="sep">·</span> 참고 <b>' + g3 + "</b>" : "") +
+        (monthLine ? '<span class="sep">·</span> ' + esc(monthLine) : "") +
+        (ex.note ? '<span class="sep">·</span> ' + esc(ex.note) : "") +
+      "</p>" +
+      (ui.expo.formOpen ? expoFormHTML() : "") +
+      rows +
+      warn +
+      '<p class="ex-note">※ 일정·장소는 2026-12-16 기준 공식 발표 내용입니다. 개최 2~3주 전 주최 측 공지로 다시 확인하세요.<br>' +
+        "※ KOREA PACK은 2028년 개최라 2027년은 4월 ESG PACK, 8월 K-PRINT로 대체합니다. 디자인 전문 전시회는 이 목록에서 뺐습니다.<br>" +
+        "※ 1군은 꼭 참관할 핵심 전시회, 2군은 시즌 보조 전시회, 참고는 호텔·F&amp;B처럼 납품처와 맞닿은 인접 산업 사례 참고용입니다.</p>";
+  }
+
+  function expoFootHTML() {
+    return '<div class="pm-foot">' +
+      '<span class="st" id="expoHint">' + esc(expoStatusText()) + "</span>" +
+      '<span style="display:flex;gap:8px;flex-wrap:wrap">' +
+        '<button class="btn btn-sm" data-act="expo-defaults">기본 14선으로 되돌리기</button>' +
+        '<button class="btn btn-dark btn-sm" data-act="close-modal">닫기</button>' +
+      "</span>" +
+    "</div>";
+  }
+
+  function renderSchedModal() {
+    if (!ui.sched) return;
+    var tab = ui.sched.tab === "expo" ? "expo" : "cal";
+    var exCount = expoOf().items.length;
+    var calCount = calOf().items.length;
+    var head = '<div class="m-head pm-head">' +
+      '<div><h2 id="schedTitleH">📆 일정·캘린더</h2>' +
+      '<p class="pm-hint" style="margin:2px 0 0">' + (tab === "cal"
+        ? "매주 화요일 주간정기회의 · 업무 마감일 · 전시회 일정이 달력에 자동으로 모이고, 내부 일정은 직접 넣고 고칠 수 있어요."
+        : "2027년 카페·포장·인쇄 전시회 — 보고, 추가·수정·삭제한 내용이 팀과 함께 저장되고 월간 캘린더에도 바로 뜹니다.") + "</p></div>" +
+      '<button class="btn btn-icon" data-act="close-modal" aria-label="닫기">✕</button></div>';
+    var tabs = '<div class="pm-tabs" role="tablist" aria-label="일정 보기">' +
+      '<button class="pm-tab' + (tab === "cal" ? " on" : "") + '" data-act="sched-tab" data-tab="cal" role="tab" aria-selected="' + (tab === "cal") + '">📆 월간 캘린더' +
+        (calCount ? ' <span class="n">' + calCount + "</span>" : "") + "</button>" +
+      '<button class="pm-tab' + (tab === "expo" ? " on" : "") + '" data-act="sched-tab" data-tab="expo" role="tab" aria-selected="' + (tab === "expo") + '">🎪 전시회 일정표 <span class="n">' + exCount + "</span></button>" +
+    "</div>";
+    var body = tab === "expo" ? expoBodyHTML() : calBodyHTML();
+    var foot = tab === "expo" ? expoFootHTML() : calFootHTML();
     document.getElementById("modalRoot").innerHTML = '' +
       '<div class="modal-bg" data-act="modal-bg">' +
-        '<div class="modal exmodal" role="dialog" aria-modal="true" aria-labelledby="expoTitleH">' +
-          '<div class="m-head pm-head">' +
-            '<div><h2 id="expoTitleH">🎪 전시회 일정표</h2>' +
-              '<p class="pm-hint" style="margin:2px 0 0">2027년 카페·포장·인쇄 전시회 — 보고, 추가·수정·삭제한 내용이 팀과 함께 저장됩니다.</p></div>' +
-            '<button class="btn btn-icon" data-act="close-modal" aria-label="닫기">✕</button>' +
-          "</div>" +
-          '<div class="pm-body">' +
-            '<div class="ex-bar">' +
-              '<div class="ex-filters" role="group" aria-label="구분 선택">' + chips + "</div>" +
-              '<button class="btn btn-dark btn-sm" data-act="expo-new">＋ 전시회 추가</button>' +
-            "</div>" +
-            '<p class="ex-sum"><b>총 ' + all.length + "건</b>" +
-              (g1 ? '<span class="sep">·</span> 1군 <b>' + g1 + "</b>" : "") +
-              (g2 ? '<span class="sep">·</span> 2군 <b>' + g2 + "</b>" : "") +
-              (g3 ? '<span class="sep">·</span> 참고 <b>' + g3 + "</b>" : "") +
-              (monthLine ? '<span class="sep">·</span> ' + esc(monthLine) : "") +
-              (ex.note ? '<span class="sep">·</span> ' + esc(ex.note) : "") +
-            "</p>" +
-            (ui.expo.formOpen ? expoFormHTML() : "") +
-            rows +
-            warn +
-            '<p class="ex-note">※ 일정·장소는 2026-12-16 기준 공식 발표 내용입니다. 개최 2~3주 전 주최 측 공지로 다시 확인하세요.<br>' +
-              "※ KOREA PACK은 2028년 개최라 2027년은 4월 ESG PACK, 8월 K-PRINT로 대체합니다. 디자인 전문 전시회는 이 목록에서 뺐습니다.<br>" +
-              "※ 1군은 꼭 참관할 핵심 전시회, 2군은 시즌 보조 전시회, 참고는 호텔·F&amp;B처럼 납품처와 맞닿은 인접 산업 사례 참고용입니다.</p>" +
-          "</div>" +
-          '<div class="pm-foot">' +
-            '<span class="st" id="expoHint">' + esc(expoStatusText()) + "</span>" +
-            '<span style="display:flex;gap:8px;flex-wrap:wrap">' +
-              '<button class="btn btn-sm" data-act="expo-defaults">기본 14선으로 되돌리기</button>' +
-              '<button class="btn btn-dark btn-sm" data-act="close-modal">닫기</button>' +
-            "</span>" +
-          "</div>" +
+        '<div class="modal exmodal schedmodal" role="dialog" aria-modal="true" aria-labelledby="schedTitleH">' +
+          head + tabs +
+          '<div class="pm-body">' + body + "</div>" +
+          foot +
         "</div>" +
       "</div>";
+  }
+
+  function renderExpoModal() { if (ui.sched) renderSchedModal(); }
+
+  function renderSchedKeepScroll() {
+    var body = document.querySelector("#modalRoot .pm-body");
+    var top = body ? body.scrollTop : 0;
+    renderSchedModal();
+    var nb = document.querySelector("#modalRoot .pm-body");
+    if (nb) nb.scrollTop = top;
+  }
+
+  /* 시트를 다시 불러왔을 때, 일정·캘린더 모달을 열어 둔 상태라면 지금 상태로 다시 그립니다. */
+  function refreshSchedModalIfOpen() {
+    if (!ui.sched) return;
+    if (ui.sched.tab === "expo" && ui.expo && ui.expo.formOpen) return;
+    if (ui.sched.tab === "cal" && ui.sched.calFormOpen) return;
+    setTimeout(function () {
+      if (!ui.sched) return;
+      if (ui.sched.tab === "expo" && ui.expo && ui.expo.formOpen) return;
+      if (ui.sched.tab === "cal" && ui.sched.calFormOpen) return;
+      renderSchedKeepScroll();
+    }, 0);
   }
 
   function markExpo() {
@@ -3546,6 +4112,7 @@
       ui.planLinkOpen = false;
       if (changed && sync.on) pushPlan(dept);
     }
+    ui.sched = null;
     ui.expo = null;
     modalCtx = null;
     document.getElementById("modalRoot").innerHTML = "";
@@ -3851,7 +4418,8 @@
     switch (act) {
       case "new-task": openTaskModal("new"); break;
       case "open-plans": closePop(); openPlanModal(); break;
-      case "open-expo": closePop(); openExpoModal(); break;
+      case "open-schedule": closePop(); openSchedModal("cal"); break;
+      case "open-expo": closePop(); openSchedModal("expo"); break;
       case "filter":
         var fk = el.getAttribute("data-filter");
         if (fk === "완료") { state.mode = "archive"; state.filter = "전체"; }
@@ -4028,6 +4596,89 @@
       case "plan-link-del": deletePlanLink(+el.getAttribute("data-idx")); break;
       case "plan-clear": clearPlan(); break;
 
+      /* 일정·캘린더 — 탭 전환과 달력 */
+      case "sched-tab":
+        if (!ui.sched) break;
+        var stab = el.getAttribute("data-tab") === "expo" ? "expo" : "cal";
+        if (ui.sched.tab !== stab) {
+          ui.sched.tab = stab;
+          ui.sched.calFormOpen = false;
+          ui.sched.calEditId = null;
+          if (stab === "expo" && ui.expo) { ui.expo.formOpen = false; ui.expo.editId = null; }
+          renderSchedModal();
+        }
+        break;
+      case "cal-prev":
+      case "cal-next":
+        if (!ui.sched) break;
+        ui.sched.ym = shiftYm(ui.sched.ym || ymNow(), act === "cal-prev" ? -1 : 1);
+        ui.sched.sel = (ui.sched.ym === ymNow()) ? todayISO() : null;
+        ui.sched.calFormOpen = false;
+        ui.sched.calEditId = null;
+        renderSchedModal();
+        break;
+      case "cal-today":
+        if (!ui.sched) break;
+        ui.sched.ym = ymNow();
+        ui.sched.sel = todayISO();
+        ui.sched.calFormOpen = false;
+        ui.sched.calEditId = null;
+        renderSchedModal();
+        break;
+      case "cal-day":
+        if (!ui.sched) break;
+        var dISO = el.getAttribute("data-date");
+        if (!dISO || !parseDay(dISO)) break;
+        ui.sched.sel = dISO;
+        ui.sched.calFormOpen = false;
+        ui.sched.calEditId = null;
+        if (ymOf(dISO) !== ui.sched.ym) ui.sched.ym = ymOf(dISO);
+        renderSchedKeepScroll();
+        revealCalDayPanel();
+        break;
+      case "cal-task":
+        var ctid = el.getAttribute("data-id");
+        if (!ctid) break;
+        closeModal();
+        go("#/t/" + encodeURIComponent(ctid));
+        break;
+      case "cal-expo":
+        if (!ui.sched) break;
+        ui.sched.tab = "expo";
+        ui.sched.calFormOpen = false;
+        ui.sched.calEditId = null;
+        if (ui.expo) { ui.expo.formOpen = false; ui.expo.editId = null; }
+        renderSchedModal();
+        var cex = el.getAttribute("data-id");
+        if (cex) setTimeout(function () {
+          var row = document.querySelector('.ex-row[data-exid="' + cex + '"]');
+          if (!row) return;
+          try { row.scrollIntoView({ block: "center" }); } catch (e) {}
+          row.classList.add("ex-hit");
+          setTimeout(function () { row.classList.remove("ex-hit"); }, 2000);
+        }, 40);
+        break;
+      case "cal-new":
+        if (!ui.sched) break;
+        if (!ui.sched.sel) {
+          var cym = ymParts(ui.sched.ym || ymNow());
+          ui.sched.sel = (ymOf(todayISO()) === (cym.y + "-" + pad2(cym.m))) ? todayISO() : isoOfDay(cym.y, cym.m, 1);
+        }
+        ui.sched.calFormOpen = true;
+        ui.sched.calEditId = null;
+        renderSchedKeepScroll();
+        focusCalForm(true);
+        break;
+      case "cal-edit": editCalItem(el.getAttribute("data-id")); break;
+      case "cal-del": deleteCalItem(el.getAttribute("data-id")); break;
+      case "cal-cancel":
+        if (!ui.sched) break;
+        ui.sched.calFormOpen = false;
+        ui.sched.calEditId = null;
+        renderSchedKeepScroll();
+        break;
+      case "cal-save": saveCalForm(); break;
+
       /* 전시회 일정표 모달 */
       case "expo-filter":
         if (!ui.expo) break;
@@ -4100,6 +4751,7 @@
     else if (f.id === "refLinkForm") { e.preventDefault(); addRefLink(); }
     else if (f.id === "fileLinkForm") { e.preventDefault(); addTaskFileLink(); }
     else if (f.id === "planLinkForm") { e.preventDefault(); addPlanLink(); }
+    else if (f.id === "calForm") { e.preventDefault(); saveCalForm(); }
     else if (f.id === "syncForm") { e.preventDefault(); connectSync(); }
   });
 
@@ -4145,6 +4797,7 @@
       if (preview) { closePreview(); return; }
       if (ui.lb) { closeLightbox(); return; }
       if (ui.plan) { closeModal(); return; }
+      if (ui.sched) { closeModal(); return; }
       if (modalCtx) { closeModal(); return; }
       closePop();
     }
@@ -4160,6 +4813,18 @@
     if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("card")) {
       e.preventDefault();
       go("#/t/" + encodeURIComponent(e.target.getAttribute("data-id")));
+    }
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("cal-cell")) {
+      e.preventDefault();
+      var cdISO = e.target.getAttribute("data-date");
+      if (ui.sched && cdISO && parseDay(cdISO)) {
+        ui.sched.sel = cdISO;
+        ui.sched.calFormOpen = false;
+        ui.sched.calEditId = null;
+        if (ymOf(cdISO) !== ui.sched.ym) ui.sched.ym = ymOf(cdISO);
+        renderSchedKeepScroll();
+        revealCalDayPanel();
+      }
     }
   });
 
