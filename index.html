@@ -568,6 +568,9 @@
   .sc-legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--muted);align-items:center}
   .sc-lg{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
   .sc-lg i{width:8px;height:8px;border-radius:3px;display:inline-block;flex:0 0 auto}
+  .cal-move-note{margin:0;padding:7px 10px;border:1px solid #D5DBF7;background:#F5F7FF;border-radius:10px;font-size:11.5px;line-height:1.55;color:#3730A3}
+  .cal-move-note b{font-weight:750}
+  .cal-move-note i{font-style:normal;color:#6B7280}
   .sc-upcoming{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:8px 10px;border:1px solid #F2E2BC;background:#FFFBF2;border-radius:10px;font-size:11.5px;color:#8A5B0B}
   .sc-upcoming>b{font-weight:700;white-space:nowrap}
   .sc-ubtn{display:inline-flex;align-items:center;gap:4px;height:25px;padding:0 8px;border-radius:7px;background:#fff;border:1px solid #EBD9AE;font-size:11.5px;font-weight:650;color:#7A4E08;white-space:nowrap}
@@ -3338,6 +3341,7 @@
   /* ── 일정·캘린더 통합 모달 ─────────────────────
      탭 1 📆 월간 캘린더 · 탭 2 🎪 전시회 일정표.
      · 매주 화 10:00 주간정기회의는 달력에 자동 고정 표시(저장하지 않음)
+     · 한 주만 회의 날짜가 바뀌면 WEEK_MEETING_MOVES 에 그 주만 예외로 적는다(다른 주는 그대로 화요일)
      · 업무보드 작업 마감일(state.tasks[].due)과 전시회 일정(state.expo)을 달력에 자동 표시
      · 내부 일정은 시트 '연간계획' 탭의 department="내부캘린더" 한 줄에 CAL_TAG JSON 으로 저장 */
   var CAL_DEPT = "내부캘린더";
@@ -3347,6 +3351,21 @@
   var WD_LABEL = ["일", "월", "화", "수", "목", "금", "토"];
   var WEEK_MEETING = { time: "10:00", title: "주간정기회의" };
   var WEEK_MEETING_DAY = 2; /* 화요일 — 매주 이 날 오전 10시에 자동 고정 */
+  /* 그 주만 주간정기회의를 다른 날로 옮긴 예외 — { 원래 날짜: { to: 옮긴 날짜, note: 표시 문구 } }
+     2026-12-22(화) 정기회의가 그 주만 2026-12-23(수) 10:00으로 변경됨. 다음 주부터는 다시 화요일. */
+  var WEEK_MEETING_MOVES = {
+    "2026-12-22": { to: "2026-12-23", note: "이번 주만 수요일 오전 10시 · 화요일 정기회의에서 이동" }
+  };
+  /* 이 날짜에 주간정기회의가 있는지 — 있으면 { moved, from, note }, 없으면 null */
+  function weekMeetingOn(iso) {
+    if (Object.prototype.hasOwnProperty.call(WEEK_MEETING_MOVES, iso)) return null; /* 옮겨 간 주의 원래 화요일은 빼기 */
+    var froms = Object.keys(WEEK_MEETING_MOVES);
+    for (var i = 0; i < froms.length; i++) {
+      var mv = WEEK_MEETING_MOVES[froms[i]];
+      if (mv && mv.to === iso) return { moved: true, from: froms[i], note: mv.note || "" };
+    }
+    return isoWd(iso) === WEEK_MEETING_DAY ? { moved: false, from: "", note: "" } : null;
+  }
 
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function isoOfDay(y, m, d) { return y + "-" + pad2(m) + "-" + pad2(d); }
@@ -3465,7 +3484,8 @@
   /* 하루치 일정 — 고정 주간회의 · 내부 일정 · 업무 마감일 · 전시회 */
   function calEntries(iso) {
     var out = [];
-    if (isoWd(iso) === WEEK_MEETING_DAY) out.push({ kind: "meeting", time: WEEK_MEETING.time, title: WEEK_MEETING.title });
+    var wm = weekMeetingOn(iso);
+    if (wm) out.push({ kind: "meeting", time: WEEK_MEETING.time, title: WEEK_MEETING.title, moved: wm.moved, from: wm.from, note: wm.note });
     calSorted(calOf().items).forEach(function (it) {
       if (it.start && inISO(iso, it.start, it.end)) out.push({ kind: "cal", item: it });
     });
@@ -3480,7 +3500,10 @@
 
   function calChipHTML(en) {
     if (en.kind === "meeting") {
-      return '<span class="cal-chip c-meet" title="매주 화요일 ' + WEEK_MEETING.time + " " + WEEK_MEETING.title + '"><span class="tx">' + WEEK_MEETING.title + '</span><span class="tm">' + WEEK_MEETING.time + "</span></span>";
+      var mtip = en.moved
+        ? "이번 주만 수요일 " + WEEK_MEETING.time + " " + WEEK_MEETING.title + " (화요일에서 변경)"
+        : "매주 화요일 " + WEEK_MEETING.time + " " + WEEK_MEETING.title;
+      return '<span class="cal-chip c-meet" title="' + esc(mtip) + '"><span class="tx">' + WEEK_MEETING.title + '</span><span class="tm">' + WEEK_MEETING.time + "</span></span>";
     }
     if (en.kind === "cal") {
       var it = en.item;
@@ -3528,9 +3551,9 @@
 
   function calDayRowHTML(en) {
     if (en.kind === "meeting") {
-      return '<li class="sc-ev"><span class="tag tg-meet">매주 화</span>' +
+      return '<li class="sc-ev"><span class="tag tg-meet">' + (en.moved ? "이번 주 수" : "매주 화") + '</span>' +
         '<div class="evmain"><b>' + WEEK_MEETING.time + " " + WEEK_MEETING.title + "</b>" +
-        "<span>매주 화요일 오전 10시 · 자동 고정 일정</span></div></li>";
+        "<span>" + (en.moved ? esc(en.note || "이번 주만 수요일 오전 10시로 변경") : "매주 화요일 오전 10시 · 자동 고정 일정") + "</span></div></li>";
     }
     if (en.kind === "cal") {
       var it = en.item;
@@ -3590,16 +3613,16 @@
     if (!iso) {
       var p = ymParts(s.ym || ymNow());
       var days = new Date(p.y, p.m, 0).getDate();
-      var tue = 0, tasks = 0, exN = {}, calN = 0;
+      var meetN = 0, tasks = 0, exN = {}, calN = 0;
       for (var d = 1; d <= days; d++) {
         var dISO = isoOfDay(p.y, p.m, d);
-        if (isoWd(dISO) === WEEK_MEETING_DAY) tue++;
+        if (weekMeetingOn(dISO)) meetN++;
         (state.tasks || []).forEach(function (t) { if (t.due === dISO && t.status !== "완료") tasks++; });
         expoOf().items.forEach(function (it) { if (it.start && inISO(dISO, it.start, it.end)) exN[it.id] = true; });
         calOf().items.forEach(function (it) { if (it.start && inISO(dISO, it.start, it.end)) calN++; });
       }
       return '<div class="sc-sec sc-daypanel"><h3>🗓 ' + p.y + "년 " + p.m + "월 한눈에</h3>" +
-        '<p class="ex-sum"><b>주간정기회의 ' + tue + "회</b><span class=\"sep\">·</span> 업무 마감 <b>" + tasks + "</b>건" +
+        '<p class="ex-sum"><b>주간정기회의 ' + meetN + "회</b><span class=\"sep\">·</span> 업무 마감 <b>" + tasks + "</b>건" +
         '<span class="sep">·</span> 전시회 <b>' + Object.keys(exN).length + "</b>건" +
         '<span class="sep">·</span> 내부 일정 <b>' + calN + "</b>건</p>" +
         '<p class="sc-empty">날짜를 누르면 그날 일정을 확인하고 내부 일정을 추가·수정할 수 있어요.</p></div>';
@@ -3688,6 +3711,18 @@
     toast("일정을 지웠어요.");
   }
 
+  /* 이번 달에 회의 날짜가 옮겨진 주가 있으면 안내 문구 (그 달에만 표시) */
+  function calMoveNoteHTML(ym) {
+    var notes = [];
+    Object.keys(WEEK_MEETING_MOVES).forEach(function (from) {
+      var mv = WEEK_MEETING_MOVES[from];
+      if (!mv || !mv.to) return;
+      if (ymOf(from) !== ym && ymOf(mv.to) !== ym) return;
+      notes.push("이번 주 주간정기회의는 <b>" + esc(dayLabel(mv.to)) + " " + esc(WEEK_MEETING.time) + "</b>으로 옮겨졌어요 · 원래 <i>" + esc(dayLabel(from)) + "</i>");
+    });
+    return notes.length ? '<p class="cal-move-note">📌 ' + notes.join(" / ") + "</p>" : "";
+  }
+
   function calBodyHTML() {
     var s = ui.sched;
     var today = todayISO();
@@ -3720,7 +3755,7 @@
       return '<span' + (idx === 0 ? ' class="sun"' : idx === 6 ? ' class="sat"' : "") + ">" + w + "</span>";
     }).join("") + "</div>";
 
-    return nav + calUpcomingHTML(today) +
+    return nav + calMoveNoteHTML(ym) + calUpcomingHTML(today) +
       '<div class="cal-wrap">' + dow + '<div class="cal-grid" role="grid" aria-label="' + esc(p.y + "년 " + p.m + "월 달력") + '">' + cells + "</div></div>" +
       calDayPanelHTML(s.sel);
   }
