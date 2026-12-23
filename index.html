@@ -703,6 +703,74 @@
   .seg-note b{color:var(--ink-2);font-weight:650}
   .pop-note{padding:1px 10px 7px;font-size:10.5px;color:var(--muted-2);line-height:1.5}
 
+  /* ── 세션 남은 시간 · 연장 (은행 웹사이트 스타일) ── */
+  .session{
+    display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 4px 0 10px;
+    border:1px solid var(--line);border-radius:99px;background:#fff;
+    font-size:12px;font-weight:650;color:var(--ink-2);white-space:nowrap;
+    font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+  }
+  .session .s-ico{font-size:12px;line-height:1}
+  .session .s-clock{min-width:42px;text-align:center}
+  .session.warn{border-color:#F2D19A;background:#FFF8EC;color:#B45309}
+  .session.danger{border-color:#F3C0BC;background:#FEF2F2;color:#B42318}
+  .session.danger .s-clock{animation:gbpulse 1s ease-in-out infinite}
+  @keyframes gbpulse{0%,100%{opacity:1}50%{opacity:.45}}
+  .s-extend{height:26px;padding:0 9px;border-radius:99px;background:#F1F3F6;color:var(--ink-2);font-size:11.5px;font-weight:700;transition:background .14s,color .14s}
+  .s-extend:hover{background:var(--ink);color:#fff}
+  .session.warn .s-extend{background:#FBE3BE;color:#8A4B08}
+  .session.warn .s-extend:hover{background:#B45309;color:#fff}
+  .session.danger .s-extend{background:#F6C9C5;color:#8E1B14}
+  .session.danger .s-extend:hover{background:#B42318;color:#fff}
+  .notice-reopen{font-size:14px}
+  .notice-reopen:not([hidden]){display:inline-flex}
+
+  /* ── 고정핀 · 최종 공유경로 ─────────────────── */
+  .card.is-pinned{box-shadow:inset 3px 0 0 #E2A336}
+  .pin-btn{
+    display:inline-flex;align-items:center;gap:3px;height:21px;padding:0 6px;border-radius:6px;
+    font-size:11px;font-weight:700;color:var(--muted-2);border:1px solid transparent;line-height:1;
+    transition:background .14s,color .14s,border-color .14s;
+  }
+  .pin-btn:hover{background:#FFF5E5;color:#B45309}
+  .pin-btn.on{background:#FFF1D9;color:#A4530A;border-color:#F2D19A}
+  .c-chips .pin-btn{margin-left:auto}
+  .pin-badge{display:inline-flex;align-items:center;height:21px;padding:0 7px;border-radius:6px;background:#FFF1D9;color:#A4530A;font-size:11.5px;font-weight:700;border:1px solid #F2D19A}
+  .c-share{display:flex;align-items:center;gap:6px;margin-top:6px;min-width:0}
+  .c-share-path{
+    flex:0 1 auto;min-width:0;font-size:11.5px;font-weight:600;color:#1E3A8A;background:#EEF2FF;
+    border:1px solid #DCE3FB;border-radius:6px;padding:2px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .c-copy{
+    flex:0 0 auto;height:22px;padding:0 7px;border-radius:6px;border:1px solid #D6DAE1;background:#fff;
+    font-size:10.5px;font-weight:650;color:var(--ink-2);white-space:nowrap;
+  }
+  .c-copy:hover{border-color:var(--ink);background:#F7F8FA}
+  .btn-pin.on{background:#FFF1D9;border-color:#F2D19A;color:#A4530A}
+  .btn-pin:hover{border-color:#EBC77F;background:#FFF7E8;color:#8A4B08}
+  .btn-pin.on:hover{background:#FFE9C2;color:#8A4B08}
+  .share-panel{border-color:#D5DBF7;background:#F7F9FF}
+  .share-head{display:flex;align-items:center;gap:7px;padding:11px 14px 0}
+  .share-head .share-ico{font-size:14px;line-height:1}
+  .share-head b{font-size:12.5px;font-weight:750;color:#28348A;letter-spacing:.005em}
+  .share-tools{margin-left:auto;display:flex;align-items:center;gap:5px}
+  .share-tools .share-open{color:#1D4ED8;text-decoration:none}
+  .share-path{padding:7px 14px 13px;font-size:13.5px;font-weight:650;color:var(--ink);line-height:1.5;word-break:break-all;user-select:all}
+  .pin-check{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink-2);cursor:pointer}
+  .pin-check input{width:16px;height:16px;margin:0;accent-color:#D97706}
+
+  /* ── 상단 한 줄 공지 바 ──────────────────────── */
+  .notice-bar{position:sticky;top:60px;z-index:35;background:#FFF8E8;border-bottom:1px solid #F1DFB5}
+  .nb-in{display:flex;align-items:center;gap:7px;min-height:36px;padding-top:5px;padding-bottom:5px}
+  .nb-ico{flex:0 0 auto;font-size:13px;line-height:1}
+  .nb-tag{flex:0 0 auto;display:inline-flex;align-items:center;height:19px;padding:0 6px;border-radius:5px;background:#B45309;color:#fff;font-size:10.5px;font-weight:750;letter-spacing:.02em}
+  .nb-text{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:650;color:#5C3A0A;line-height:1.5;word-break:break-word;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nb-when{flex:0 0 auto;font-size:10.5px;color:#A0742B;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .nb-btn{flex:0 0 auto;height:24px;padding:0 8px;border-radius:6px;border:1px solid #EBD4A4;background:#fff;font-size:11px;font-weight:650;color:#8A5B0B}
+  .nb-btn:hover{border-color:#D9BF85;background:#FFF3D6}
+  .nb-x{flex:0 0 auto;width:24px;height:24px;border-radius:6px;font-size:11px;color:#A0742B;display:grid;place-items:center}
+  .nb-x:hover{background:#F7E7C3;color:#7A4E08}
+
   /* ── 반응형 ───────────────────────────────── */
   @media (min-width:1081px){
     .review{align-items:start}
@@ -717,6 +785,7 @@
   @media (max-width:1020px){
     .review{display:flex;flex-direction:column;gap:14px;align-items:stretch}
     .col-l,.col-r{display:contents}
+    #sharePanel{order:0}
     #stagePanel{order:1}
     #statusPanel{order:2}
     #threadPanel{order:3}
@@ -729,6 +798,17 @@
     .board{padding-top:20px}
     .bt i{display:none}
     .savestate{display:none}
+    .bar-in{gap:8px}
+    .bar-r{gap:6px}
+    .session{height:30px;padding:0 3px 0 7px;gap:3px;font-size:11px}
+    .session .s-ico{display:none}
+    .session .s-clock{min-width:0}
+    .s-extend{height:22px;padding:0 6px;font-size:10.5px}
+    .notice-reopen{width:30px;height:30px}
+    .nb-when{display:none}
+    .nb-in{gap:5px}
+    .nb-text{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+    .c-share{flex-wrap:wrap;gap:4px}
     .b-head h1{font-size:19px}
     .b-head p{font-size:12.5px}
     .kpi{padding:10px 8px 9px}
@@ -799,6 +879,18 @@
     .f-row{grid-template-columns:1fr}
     .d-actions .btn{height:30px;padding:0 10px;font-size:12px}
     .kv{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:420px){
+    .topbar .wrap{padding:0 10px}
+    .bar-in{gap:6px}
+    .bar-r{gap:5px}
+    .brand{gap:7px}
+    .mark{width:26px;height:26px;border-radius:8px;font-size:13px}
+    .bt b{font-size:12.5px}
+    .bar-r .btn-dark{padding:0 10px;font-size:12.5px}
+    .bar-r .btn-icon{width:30px}
+    .session{padding:0 3px 0 6px;font-size:10.5px}
+    .s-extend{padding:0 5px;font-size:10px}
   }
 
   /* ── 사내 접속 비밀번호 잠금 ───────────────── */
@@ -911,6 +1003,7 @@
 
   var unlockedAt = 0;
   var expiryTimer = null;
+  var sessionTimer = null;
 
   var form = document.getElementById("lockForm");
   var input = document.getElementById("lockInput");
@@ -938,6 +1031,50 @@
     try { localStorage.setItem(AUTH_KEY, JSON.stringify({ v: 2, hash: hash, at: at })); return true; } catch (e) { return false; }
   }
 
+  /* 헤더의 '남은 시간 + 연장' — 은행 웹사이트처럼 자동 잠금까지 남은 시간을 1초마다 보여 줍니다.
+     · 10분 미만: 주황색(warn) · 5분 미만: 빨간색(danger, 깜박임)
+     · '연장'을 누르면 통과 시각을 지금으로 다시 적어 남은 시간이 4:00:00 으로 초기화되고,
+       같은 브라우저의 다른 탭에도 localStorage(storage 이벤트)로 함께 전파됩니다. */
+  function fmtLeft(ms) {
+    var s = Math.max(0, Math.ceil(ms / 1000));
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    return h + ":" + (m < 10 ? "0" : "") + m + ":" + (sec < 10 ? "0" : "") + sec;
+  }
+  function refreshSessionUI() {
+    var box = document.getElementById("sessionBox");
+    if (!box) return;
+    if (!unlockedAt) { box.hidden = true; return; }
+    var left = unlockedAt + TTL_MS - Date.now();
+    if (left <= 0) { box.hidden = true; return; }
+    box.hidden = false;
+    var clock = document.getElementById("sessionClock");
+    if (clock) clock.textContent = fmtLeft(left);
+    var cls = "session";
+    if (left < 5 * 60 * 1000) cls += " danger";
+    else if (left < 10 * 60 * 1000) cls += " warn";
+    if (box.className !== cls) box.className = cls;
+    box.setAttribute("data-left-ms", String(left));
+  }
+  function startSessionTick() {
+    if (sessionTimer) return;
+    sessionTimer = setInterval(function () {
+      refreshSessionUI();
+      if (!unlockedAt) return;
+      if (unlockedAt + TTL_MS - Date.now() <= 0) checkExpiry();
+    }, 1000);
+  }
+  function extendSession() {
+    if (!unlockedAt) return;
+    var at = Date.now();
+    writeToken(EXPECT, at);
+    unlockedAt = at;
+    document.documentElement.setAttribute("data-gb-auth-at", String(unlockedAt));
+    document.documentElement.setAttribute("data-gb-auth-exp", String(unlockedAt + TTL_MS));
+    scheduleExpiry();
+    refreshSessionUI();
+    if (typeof window.__gbOnExtend === "function") { try { window.__gbOnExtend(); } catch (e) {} }
+  }
+
   function unlock(at) {
     unlockedAt = (typeof at === "number" && at > 0) ? at : Date.now();
     try { document.documentElement.classList.remove("gb-locked"); } catch (e) {}
@@ -950,6 +1087,7 @@
     if (err) err.hidden = true;
     setSub("사내 접속 비밀번호를 입력해 주세요");
     scheduleExpiry();
+    refreshSessionUI();
     if (typeof window.__gbOnUnlock === "function") { try { window.__gbOnUnlock(); } catch (e) {} }
   }
 
@@ -965,6 +1103,7 @@
     var gate = document.getElementById("lockGate");
     if (gate) gate.removeAttribute("hidden");
     if (expiryTimer) { clearTimeout(expiryTimer); expiryTimer = null; }
+    refreshSessionUI();
     setSub(auto ? "접속한 지 4시간이 지나 다시 잠겼어요. 사내 접속 비밀번호를 입력해 주세요" : "사내 접속 비밀번호를 입력해 주세요");
     if (btn) btn.disabled = false;
     if (err) err.hidden = true;
@@ -1053,7 +1192,18 @@
   setInterval(checkExpiry, CHECK_MS);
   window.addEventListener("focus", checkExpiry);
   window.addEventListener("pageshow", checkExpiry);
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) checkExpiry(); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { checkExpiry(); refreshSessionUI(); } });
+  /* '연장' 버튼과 남은 시간 시계 — 헤더는 이 스크립트 뒤에 그려지므로 DOM 준비 후에 연결합니다. */
+  document.addEventListener("DOMContentLoaded", function () {
+    var eb = document.getElementById("sessionExtend");
+    if (eb) eb.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      extendSession();
+    });
+    startSessionTick();
+    refreshSessionUI();
+  });
+  startSessionTick();
   /* 다른 탭에서 잠그거나 다시 통과하면 이 탭도 함께 맞춥니다. */
   window.addEventListener("storage", function (e) {
     if (e.key !== AUTH_KEY && e.key !== null) return;
@@ -1073,11 +1223,18 @@
     <div class="bar-r">
       <span class="savestate local" id="saveState" title="저장 상태"><i class="dot"></i><span id="saveText">이 브라우저에 저장</span></span>
       <button class="btn btn-dark" data-act="new-task">＋ 새 업무</button>
+      <div class="session" id="sessionBox" hidden title="자동 잠금까지 남은 시간 · 연장을 누르면 4시간으로 다시 시작">
+        <span class="s-ico" aria-hidden="true">⏱</span>
+        <span class="s-clock" id="sessionClock" aria-label="자동 잠금까지 남은 시간">4:00:00</span>
+        <button class="s-extend" id="sessionExtend" type="button" title="남은 시간을 4시간으로 연장">연장</button>
+      </div>
+      <button class="btn btn-icon notice-reopen" id="btnNotice" type="button" data-act="notice-open" aria-label="접어 둔 공지 다시 보기" title="접어 둔 공지 다시 보기" hidden>📢</button>
       <div class="pop-wrap">
         <button class="btn btn-icon" id="btnMore" aria-label="더 보기" aria-haspopup="true" aria-expanded="false">⋯</button>
         <div class="pop" id="morePop" hidden>
           <button data-act="open-plans">📅 연간업무계획표</button>
           <button data-act="open-schedule">📆 일정·캘린더</button>
+          <button data-act="notice-edit">📢 상단 공지 설정</button>
           <hr>
           <button data-act="auto-toggle" id="autoToggle" aria-pressed="true">자동 새로고침 켜짐</button>
           <p class="pop-note" id="autoNote">시트를 90초마다 조용히 확인</p>
@@ -1093,6 +1250,17 @@
     </div>
   </div>
 </header>
+
+<div class="notice-bar" id="noticeBar" hidden role="region" aria-label="사내 공지">
+  <div class="wrap nb-in">
+    <span class="nb-ico" aria-hidden="true">📢</span>
+    <span class="nb-tag">공지</span>
+    <span class="nb-text" id="noticeText"></span>
+    <span class="nb-when" id="noticeWhen"></span>
+    <button class="nb-btn" type="button" data-act="notice-edit">수정</button>
+    <button class="nb-x" type="button" data-act="notice-collapse" aria-label="공지 접기" title="공지 접어 두기">✕</button>
+  </div>
+</div>
 
 <main id="app"></main>
 
@@ -1141,6 +1309,167 @@
   var STATUSES = ["작업중", "컨펌중", "수정중", "보류", "완료"];
   var S_CLASS = { "작업중": "s-work", "컨펌중": "s-confirm", "수정중": "s-fix", "보류": "s-hold", "완료": "s-done" };
   var S_ORDER = { "작업중": 0, "수정중": 1, "컨펌중": 2, "보류": 3, "완료": 4 };
+
+  /* ── 고정핀 · 최종 공유경로 · 상단 공지 ─────────
+     Code.gs 를 다시 배포하지 않고 같은 구글 시트에 동기화하려고,
+     이미 있는 saveAnnualPlan('연간계획' 탭 · 부서당 한 줄)을 특수 행 두 개로만 씁니다.
+       · department = "업무메타"  → note = @@TMETA_V1@@{ items: { [taskId]: { pin: 0|1, path: "..." } } }
+       · department = "사내공지"  → note = @@NOTICE_V1@@{ text: "...", at: "ISO" }
+     기존 작업목록 행(memo · 참고 링크 · 댓글)은 전혀 건드리지 않으므로
+     기존 업무 데이터가 깨지거나 마커가 화면에 나올 일이 없습니다.
+     두 행은 부서 계획표가 아니므로 applyPlansFromSheet 에서 먼저 걸러 state.plans 에는 넣지 않습니다. */
+  var TMETA_DEPT = "업무메타";
+  var TMETA_TAG = "@@TMETA_V1@@";
+  var NOTICE_DEPT = "사내공지";
+  var NOTICE_TAG = "@@NOTICE_V1@@";
+  var NOTICE_SEEN_KEY = "galleria-design-review-v1-notice-seen";
+  var PATH_MAX = 500;
+  var NOTICE_MAX = 200;
+
+  function defaultTmeta() { return { items: {}, updatedAt: "" }; }
+  function normalizeTmeta(x) {
+    var out = defaultTmeta();
+    if (!x || typeof x !== "object") return out;
+    var src = (x.items && typeof x.items === "object") ? x.items
+      : ((x.tasks && typeof x.tasks === "object") ? x.tasks : {});
+    Object.keys(src).forEach(function (id) {
+      var m = src[id] || {};
+      var pin = m.pin ? 1 : 0;
+      var path = String(m.path == null ? "" : m.path).replace(/\s+/g, " ").trim().slice(0, PATH_MAX);
+      if (!pin && !path) return;
+      out.items[String(id)] = { pin: pin, path: path };
+    });
+    out.updatedAt = String(x.updatedAt || "");
+    return out;
+  }
+  function tmetaData() {
+    if (!state.tmeta || typeof state.tmeta !== "object") state.tmeta = defaultTmeta();
+    if (!state.tmeta.items || typeof state.tmeta.items !== "object") state.tmeta.items = {};
+    return state.tmeta;
+  }
+  function tmetaOf(id) { return tmetaData().items[id] || null; }
+  function taskPinned(t) { var m = t && tmetaOf(t.id); return !!(m && m.pin); }
+  function taskPath(t) { var m = t && tmetaOf(t.id); return m ? String(m.path || "") : ""; }
+  function setTaskMeta(id, patch) {
+    if (!id) return;
+    var tm = tmetaData();
+    var cur = tm.items[id]
+      ? { pin: tm.items[id].pin ? 1 : 0, path: String(tm.items[id].path || "") }
+      : { pin: 0, path: "" };
+    if (patch && "pin" in patch) cur.pin = patch.pin ? 1 : 0;
+    if (patch && "path" in patch) cur.path = String(patch.path == null ? "" : patch.path).replace(/\s+/g, " ").trim().slice(0, PATH_MAX);
+    if (!cur.pin && !cur.path) delete tm.items[id];
+    else tm.items[id] = cur;
+    tm.updatedAt = new Date().toISOString();
+    persistLocal();
+    if (sync.on) pushTMeta();
+  }
+  function tmetaFromRow(raw) {
+    var note = String((raw && raw.note) || "");
+    var i = note.indexOf(TMETA_TAG);
+    if (i >= 0) {
+      try {
+        var d = JSON.parse(note.slice(i + TMETA_TAG.length));
+        return normalizeTmeta({ items: d.items || d.tasks || {}, updatedAt: (d.updatedAt || (raw && raw.updatedAt) || "") });
+      } catch (e) {}
+    }
+    return defaultTmeta();
+  }
+  function tmetaForServer() {
+    var tm = tmetaData();
+    return {
+      dept: TMETA_DEPT,
+      title: "업무 고정핀·공유경로",
+      note: TMETA_TAG + JSON.stringify({ v: 1, items: tm.items }),
+      files: [],
+      links: []
+    };
+  }
+  var tmetaTimer = null;
+  function pushTMeta(now) {
+    if (!sync.on) return Promise.resolve();
+    if (!now) {
+      clearTimeout(tmetaTimer);
+      tmetaTimer = setTimeout(function () { tmetaTimer = null; pushTMeta(true); }, 500);
+      return Promise.resolve();
+    }
+    return apiPost({ action: "saveAnnualPlan", plan: tmetaForServer() }).then(function (res) {
+      if (!res || res.ok !== true) throw new Error((res && res.error) || "저장 실패");
+      plansSupported = true;
+      sync.status = "online";
+      renderSyncState("고정 정보 저장됨");
+      return res;
+    }).catch(function (e) {
+      sync.status = "error";
+      renderSyncState();
+      toast(gasActionMissing(e)
+        ? "구글 시트에 연간계획 탭이 아직 없어요 · 새 .gs를 배포하면 고정핀·공유경로도 시트에 저장돼요 (지금은 이 브라우저에 저장됨)"
+        : "고정핀·공유경로를 구글 시트에 저장하지 못했어요 · " + e.message + " (이 브라우저에는 저장됨)");
+    });
+  }
+
+  function defaultNotice() { return { text: "", at: "" }; }
+  function normalizeNotice(x) {
+    x = x || {};
+    return { text: String(x.text == null ? "" : x.text).replace(/\r/g, "").trim().slice(0, NOTICE_MAX), at: String(x.at || "") };
+  }
+  function noticeData() {
+    if (!state.notice || typeof state.notice !== "object") state.notice = defaultNotice();
+    return state.notice;
+  }
+  function noticeSig(n) { return (n && n.text) ? (String(n.at || "") + "|" + String(n.text || "")) : ""; }
+  function noticeFromRow(raw) {
+    var note = String((raw && raw.note) || "");
+    var i = note.indexOf(NOTICE_TAG);
+    if (i >= 0) {
+      try {
+        var d = JSON.parse(note.slice(i + NOTICE_TAG.length));
+        return normalizeNotice({ text: d.text || "", at: d.at || (raw && raw.updatedAt) || "" });
+      } catch (e) {}
+    }
+    return defaultNotice();
+  }
+  function noticeForServer() {
+    var n = noticeData();
+    return {
+      dept: NOTICE_DEPT,
+      title: "사내 공지",
+      note: NOTICE_TAG + JSON.stringify({ v: 1, text: n.text || "", at: n.at || "" }),
+      files: [],
+      links: []
+    };
+  }
+  function pushNotice() {
+    if (!sync.on) return Promise.resolve();
+    return apiPost({ action: "saveAnnualPlan", plan: noticeForServer() }).then(function (res) {
+      if (!res || res.ok !== true) throw new Error((res && res.error) || "저장 실패");
+      plansSupported = true;
+      sync.status = "online";
+      renderSyncState("공지 저장됨");
+      return res;
+    }).catch(function (e) {
+      sync.status = "error";
+      renderSyncState();
+      toast(gasActionMissing(e)
+        ? "구글 시트에 연간계획 탭이 아직 없어요 · 새 .gs를 배포하면 공지도 시트에 저장돼요 (지금은 이 브라우저에 저장됨)"
+        : "공지를 구글 시트에 저장하지 못했어요 · " + e.message + " (이 브라우저에는 저장됨)");
+    });
+  }
+
+  var noticeSeen = { sig: "" };
+  function loadNoticeSeen() {
+    try {
+      var d = JSON.parse(localStorage.getItem(NOTICE_SEEN_KEY) || "{}");
+      noticeSeen.sig = (d && typeof d.sig === "string") ? d.sig : "";
+    } catch (e) { noticeSeen.sig = ""; }
+  }
+  function saveNoticeSeen(sig) {
+    noticeSeen.sig = sig || "";
+    try {
+      if (noticeSeen.sig) localStorage.setItem(NOTICE_SEEN_KEY, JSON.stringify({ sig: noticeSeen.sig, at: new Date().toISOString() }));
+      else localStorage.removeItem(NOTICE_SEEN_KEY);
+    } catch (e) {}
+  }
 
   /* ── 작은 도구들 ───────────────────────────── */
   function uid() { return "x" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
@@ -1349,8 +1678,8 @@
   }
 
   /* ── 상태 ─────────────────────────────────── */
-  var state = { tasks: [], plans: {}, expo: null, cal: null, filter: "전체", deptFilter: "전체", personFilter: "전체", q: "", author: "이선아", mode: "working" };
-  var ui = { imgIndex: {}, refFormOpen: false, lb: null, lastView: "", plan: null, planLinkOpen: false, expo: null, sched: null, newDigest: "" };
+  var state = { tasks: [], plans: {}, expo: null, cal: null, tmeta: null, notice: null, filter: "전체", deptFilter: "전체", personFilter: "전체", q: "", author: "이선아", mode: "working" };
+  var ui = { imgIndex: {}, refFormOpen: false, lb: null, lastView: "", plan: null, planLinkOpen: false, expo: null, sched: null, newDigest: "", noticeOpen: false };
 
   /* ── NEW(아직 확인하지 않은 소식) ───────────────
      읽음 상태는 이 브라우저(localStorage)에만 저장합니다. 그래서 다른 사람 PC에서
@@ -1413,12 +1742,17 @@
     });
     persistSeen();
   }
-  /* 새 소식은 한 번 열어 봤다고 바로 사라지지 않고, 처음 포착된 때부터 24시간 동안 유지합니다.
-     · seen.tasks[id].newAt      ← 이번 새 소식을 처음 포착한 시각
-     · seen.tasks[id].hold       ← 그때의 모습(그 뒤 또 바뀌면 24시간을 다시 셈)
+  /* 새 소식은 한 번 열어 봤다고 바로 사라지지 않고, '그날 하루'(한국 시간 자정 00:00 전까지) 유지합니다.
+     · seen.tasks[id].newAt      ← 이번 새 소식을 처음 포착한 시각(또는 연 날 시각)
+     · seen.tasks[id].hold       ← 그때의 모습(같은 날 또 바뀌면 그날 하루가 그대로 이어짐)
      · seen.tasks[id].holdTags   ← 그때 띄운 배지 문구 (댓글 +1 · 이미지 · 파일 …)
-     카드를 열면 기준 스냅샷(at·sig·img·ref·file·cmt)만 지금 모습으로 옮기고 newAt 은 남깁니다. */
-  var NEW_HOLD_MS = 24 * 60 * 60 * 1000;
+     카드를 열면 기준 스냅샷(at·sig·img·ref·file·cmt)만 지금 모습으로 옮기고 newAt 은 남깁니다.
+     날짜(KST YYYY-MM-DD)가 바뀌면 자동으로 해제됩니다. */
+  var KST_OFFSET_MS = 9 * 60 * 60 * 1000;
+  function kstDayKey(ms) {
+    var d = new Date((typeof ms === "number" ? ms : Date.now()) + KST_OFFSET_MS);
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
+  }
 
   function taskHoldSnap(t) {
     return {
@@ -1447,7 +1781,7 @@
   }
   function activeHold(last, now) {
     return !!(last && typeof last === "object" && last.newAt && typeof last.newAt === "number" &&
-      last.holdTags && last.holdTags.length && (now - last.newAt) < NEW_HOLD_MS);
+      last.holdTags && last.holdTags.length && kstDayKey(last.newAt) === kstDayKey(now));
   }
   function markTaskSeen(t, opts) {
     if (!t || !t.id) return;
@@ -1457,14 +1791,14 @@
     var cur = { sig: snap.sig, img: snap.img, ref: snap.ref, file: snap.file, cmt: snap.cmt };
     var own = !!(opts && opts.own);
     if (own) {
-      /* 내가 방금 올린 업무·이미지·댓글: 기준만 지금 모습으로 옮기고, 이어지는 24시간 표시는 건드리지 않습니다. */
+      /* 내가 방금 올린 업무·이미지·댓글: 기준만 지금 모습으로 옮기고, 이어지는 오늘 하루 표시는 건드리지 않습니다. */
       if (activeHold(prev, now)) {
         snap.newAt = prev.newAt;
         snap.hold = prev.hold || cur;
         snap.holdTags = prev.holdTags;
       }
     } else if (!prev || typeof prev !== "object") {
-      /* 처음 보는 업무: 지금 열어 봤으니 24시간 동안 '새 업무' 표시를 유지합니다. */
+      /* 처음 보는 업무: 지금 열어 봤으니 오늘 하루 '새 업무' 표시를 유지합니다. */
       snap.newAt = now;
       snap.hold = cur;
       snap.holdTags = ["새 업무"];
@@ -1508,7 +1842,7 @@
     persistSeen();
   }
 
-  /** 이 업무에 아직 확인하지 않은 변화가 있거나, 본 뒤 24시간이 지나지 않은 새 소식이 있으면 { tags:[...] }, 없으면 null */
+  /** 이 업무에 아직 확인하지 않은 변화가 있거나, 오늘 하루(KST) 새 소식 표시가 아직 남아 있으면 { tags:[...] }, 없으면 null */
   function taskChanges(t) {
     if (!t || !t.id || !seen.inited) return null;
     var last = seen.tasks[t.id];
@@ -1517,7 +1851,7 @@
     var tags = changedTags(t, last);
     if (tags.length) {
       var cur = taskHoldSnap(t);
-      /* 아직 안 열어 본 변화: 처음 포착한 때를 적어 두고, 24시간 안에 또 바뀌면 24시간을 다시 셉니다. */
+      /* 아직 안 열어 본 변화: 처음 포착한 때를 적어 두고, 같은 날 안에 또 바뀌면 그날 하루가 이어집니다. */
       if (!(activeHold(last, now) && sameHoldSnap(last.hold, cur))) {
         last.newAt = now;
         last.hold = cur;
@@ -1540,10 +1874,10 @@
     DEPTS.forEach(function (d) { if (planChanges(d)) parts.push("plan:" + d); });
     return parts.join(";");
   }
-  /* 24시간이 지나 NEW 배지가 사라졌는데 화면이 그대로면 한 번 다시 그려 줍니다. */
+  /* 날짜가 바뀌어 NEW 배지가 사라졌는데 화면이 그대로면 한 번 다시 그려 줍니다. */
   function refreshNewBadgesIfNeeded() {
     if (document.documentElement.classList.contains("gb-locked")) return;
-    if (modalCtx || ui.plan || ui.sched || ui.lb || ui.expo || preview) return;
+    if (modalCtx || ui.plan || ui.sched || ui.lb || ui.expo || preview || ui.noticeOpen) return;
     if (parseRoute().view !== "board") return;
     var ae = document.activeElement;
     if (ae && (/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) || ae.isContentEditable)) return;
@@ -1659,7 +1993,7 @@
   }
   /* 입력 중이거나 다른 화면을 보고 있으면 자동 새로고침을 건너뜁니다. */
   function typingBusy() {
-    if (modalCtx || ui.plan || ui.sched || ui.expo || preview || ui.lb) return true;
+    if (modalCtx || ui.plan || ui.sched || ui.expo || preview || ui.lb || ui.noticeOpen) return true;
     if (parseRoute().view !== "board") return true;
     var ae = document.activeElement;
     if (ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA" || ae.tagName === "SELECT" || ae.isContentEditable)) return true;
@@ -1827,6 +2161,8 @@
     var sheetDepts = {};
     var expoRow = null;
     var calRow = null;
+    var noticeRow = null;
+    var metaRow = null;
     if (Array.isArray(res && res.annualPlans)) {
       plansSupported = true;
       /* 예전 부서 표기("CS") 행과 새 표기("접수") 행이 시트에 같이 있으면 새 표기 행을 남깁니다. */
@@ -1841,6 +2177,10 @@
         var depKey = String((raw && (raw.dept || raw.department)) || "").trim();
         if (depKey.toLowerCase() === EXPO_DEPT.toLowerCase()) { expoRow = raw; return; }
         if (depKey.toLowerCase() === CAL_DEPT.toLowerCase()) { calRow = raw; return; }
+        /* 사내공지 · 업무메타(고정핀/공유경로)도 부서 계획표가 아니므로 먼저 걸러냅니다.
+           여기서 빼지 않으면 normDept 가 '디자인'으로 바꿔 계획표를 덮어씁니다. */
+        if (depKey.toLowerCase() === NOTICE_DEPT.toLowerCase()) { noticeRow = raw; return; }
+        if (depKey.toLowerCase() === TMETA_DEPT.toLowerCase()) { metaRow = raw; return; }
         var np = normalizePlan(raw);
         var local = state.plans[np.dept];
         if (local && Array.isArray(local.files)) {
@@ -1873,6 +2213,38 @@
     /* 시트를 불러오는 사이에 일정·캘린더를 열어 둔 경우에도 목록·달력을 지금 상태로 맞춥니다.
        (syncLoad 가 tasks 를 반영한 뒤에 다시 그리도록 한 박자 뒤에 호출) */
     refreshSchedModalIfOpen();
+    /* 상단 공지 · 고정핀/공유경로 메타도 같은 방식으로 시트의 특수 행을 따릅니다. */
+    var metaChanged = false;
+    if (noticeRow) {
+      var sn = noticeFromRow(noticeRow);
+      var prevN = noticeData();
+      if (sn.text !== prevN.text || sn.at !== prevN.at) {
+        state.notice = sn;
+        metaChanged = true;
+        persistLocal();
+      }
+    } else if (state.notice && state.notice.text) {
+      pushNotice();
+    }
+    if (metaRow) {
+      var sm = tmetaFromRow(metaRow);
+      var prevM = tmetaData();
+      if (JSON.stringify(sm.items) !== JSON.stringify(prevM.items) || sm.updatedAt !== prevM.updatedAt) {
+        state.tmeta = sm;
+        metaChanged = true;
+        persistLocal();
+      }
+    } else if (state.tmeta && Object.keys(tmetaData().items).length) {
+      pushTMeta(true);
+    }
+    renderNoticeBar();
+    if (metaChanged) {
+      if (parseRoute().view === "board" && document.getElementById("cardList")) renderList();
+      else if (parseRoute().view === "detail") {
+        var mt = currentTask();
+        if (mt) { renderShare(mt); refreshPinUI(mt); }
+      }
+    }
     /* 이 브라우저에는 있는데 시트에는 아직 없는 계획표는 올려 둡니다. */
     DEPTS.forEach(function (d) {
       var lp = state.plans[d];
@@ -2033,10 +2405,16 @@
         if (d && d.plans && typeof d.plans === "object") state.plans = normalizePlans(d.plans);
         if (d && d.expo) state.expo = normalizeExpo(d.expo);
         if (d && d.cal) state.cal = normalizeCal(d.cal);
+        if (d && d.tmeta) state.tmeta = normalizeTmeta(d.tmeta);
+        if (d && d.notice) state.notice = normalizeNotice(d.notice);
       }
     } catch (e) {}
     if (!state.expo) state.expo = defaultExpo();
     if (!state.cal) state.cal = calDefault();
+    if (!state.tmeta) state.tmeta = defaultTmeta();
+    else state.tmeta = normalizeTmeta(state.tmeta);
+    if (!state.notice) state.notice = defaultNotice();
+    else state.notice = normalizeNotice(state.notice);
     if (!state.tasks.length) state.tasks = seed();
     try {
       var p = JSON.parse(localStorage.getItem(PREF_KEY) || "{}");
@@ -2046,7 +2424,7 @@
 
   function persistLocal() {
     try {
-      localStorage.setItem(LS_KEY, JSON.stringify({ v: 3, savedAt: new Date().toISOString(), tasks: state.tasks, plans: state.plans, expo: state.expo, cal: state.cal }));
+      localStorage.setItem(LS_KEY, JSON.stringify({ v: 3, savedAt: new Date().toISOString(), tasks: state.tasks, plans: state.plans, expo: state.expo, cal: state.cal, tmeta: state.tmeta, notice: state.notice }));
       try { localStorage.setItem(PREF_KEY, JSON.stringify({ author: state.author })); } catch (e) {}
       return true;
     } catch (e) {
@@ -2057,7 +2435,7 @@
 
   function save(task) {
     var t = task || currentTask();
-    /* 내가 방금 올린 업무·이미지·댓글은 내 화면에서 NEW 로 뜨지 않도록 바로 읽음 처리합니다(진행 중인 24시간 표시는 유지). */
+    /* 내가 방금 올린 업무·이미지·댓글은 내 화면에서 NEW 로 뜨지 않도록 바로 읽음 처리합니다(진행 중인 오늘 하루 표시는 유지). */
     if (t) markTaskSeen(t, { own: true });
     persistLocal();
     if (!sync.on) { renderSyncState("저장됨"); return; }
@@ -2230,7 +2608,11 @@
     var y = +p[0], m = +p[1];
     return (y === new Date().getFullYear() ? "" : y + "년 ") + m + "월";
   }
-  function archiveOrder(a, b) { return doneMs(b) - doneMs(a); }
+  function archiveOrder(a, b) {
+    var pa = taskPinned(a) ? 0 : 1, pb = taskPinned(b) ? 0 : 1;
+    if (pa !== pb) return pa - pb;
+    return doneMs(b) - doneMs(a);
+  }
   function passPerson(t) {
     if (state.personFilter === "전체") return true;
     return personNameOf(t.assignee) === state.personFilter;
@@ -2238,7 +2620,7 @@
   function passQuery(t) {
     var q = state.q.trim().toLowerCase();
     if (!q) return true;
-    return [t.title, t.memo, t.assignee, t.cat, t.dept, t.status]
+    return [t.title, t.memo, t.assignee, t.cat, t.dept, t.status, taskPath(t)]
       .join(" ").toLowerCase().indexOf(q) >= 0;
   }
   function matchFilters(t) {
@@ -2258,6 +2640,9 @@
     return c;
   }
   function sortTasks(a, b) {
+    /* 📌 고정된 업무는 상태·마감일과 상관없이 항상 맨 위로. 고정된 업무끼리는 기존 기준을 그대로 따릅니다. */
+    var pa = taskPinned(a) ? 0 : 1, pb = taskPinned(b) ? 0 : 1;
+    if (pa !== pb) return pa - pb;
     var d = (S_ORDER[a.status] || 0) - (S_ORDER[b.status] || 0);
     if (d) return d;
     var da = parseDay(a.due), db = parseDay(b.due);
@@ -2267,8 +2652,42 @@
     return 0;
   }
 
+  /* 최종 공유경로가 http(s) 주소면 '열기' 버튼을 같이 보여 줍니다. 사내 공유폴더(\\192.168...) 경로는 복사만. */
+  function isHttpPath(p) { return /^https?:\/\//i.test(String(p || "").trim()); }
+  function pinBadgeHTML(t) {
+    return taskPinned(t) ? '<span class="pin-badge" title="목록 맨 위에 고정됨">📌 고정</span>' : "";
+  }
+  function pinButtonHTML(t, cls) {
+    var on = taskPinned(t);
+    return '<button type="button" class="' + (cls || "pin-btn") + (on ? " on" : "") + '" data-act="toggle-pin" data-id="' + esc(t.id) + '" aria-pressed="' + on + '" title="' + (on ? "고정 해제" : "목록 맨 위에 고정") + '" aria-label="' + (on ? "상단 고정 해제" : "목록 맨 위에 고정") + '">' + (on ? "📌 고정" : "📌") + "</button>";
+  }
+  function copyText(text) {
+    text = String(text == null ? "" : text);
+    if (!text) return Promise.resolve(false);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+
   function cardHTML(t) {
     var ch = taskChanges(t);
+    var pinned = taskPinned(t);
+    var spath = taskPath(t);
     var thumb = t.images[0]
       ? '<img src="' + srcOf(t.images[0]) + '" alt="' + esc(t.images[0].name || "결과물") + '">'
       : '<span class="ph">이미지 없음</span>';
@@ -2277,12 +2696,16 @@
     var cmt = t.comments.length
       ? '<span class="c-cmt">댓글 ' + t.comments.length + (open ? " · 미처리 " + open : "") + "</span>"
       : "";
+    var shareRow = spath
+      ? '<div class="c-share"><span class="c-share-path" title="최종 공유경로 · ' + esc(spath) + '">📂 ' + esc(spath) + '</span>' +
+          '<button type="button" class="c-copy" data-act="copy-path" data-id="' + esc(t.id) + '" title="최종 공유경로 복사" aria-label="최종 공유경로 복사">📋 복사</button></div>'
+      : "";
     return '' +
-      '<article class="card' + (ch ? " is-new" : "") + '" data-act="open" data-id="' + esc(t.id) + '" tabindex="0" role="link" aria-label="' + esc(t.title + (ch ? " · 새 소식 " + ch.tags.join(", ") : "") + " 상세 보기") + '">' +
+      '<article class="card' + (ch ? " is-new" : "") + (pinned ? " is-pinned" : "") + '" data-act="open" data-id="' + esc(t.id) + '" tabindex="0" role="link" aria-label="' + esc(t.title + (pinned ? " · 상단 고정" : "") + (ch ? " · 새 소식 " + ch.tags.join(", ") : "") + " 상세 보기") + '">' +
         '<div class="c-thumb">' + thumb + nImg + "</div>" +
         '<div class="c-main">' +
           '<div class="c-chips">' + newBadgeHTML(ch) + deptBadge(t.dept) + '<span class="cat">' + esc(t.cat) + '</span>' +
-            '<span class="badge ' + S_CLASS[t.status] + '">' + esc(t.status) + "</span></div>" +
+            '<span class="badge ' + S_CLASS[t.status] + '">' + esc(t.status) + "</span>" + pinButtonHTML(t) + "</div>" +
           "<h2>" + esc(t.title) + "</h2>" +
           '<div class="c-meta">' +
             whoHTML(t.assignee, "담당 미정") +
@@ -2292,6 +2715,7 @@
             "목표 " + (fmtShort(t.due) || "-") +
             ddayFor(t) +
           "</div>" +
+          shareRow +
           '<div class="c-prog"><span class="pbar"><i style="width:' + t.progress + '%"></i></span>' +
             '<span class="c-pct">' + t.progress + "%</span></div>" +
         "</div>" +
@@ -2420,7 +2844,7 @@
   /* ── 상세 렌더 ─────────────────────────────── */
   function renderDetail(t) {
     if (!t) { location.hash = "#/"; return; }
-    /* 상세를 열면 읽음 기준은 지금 모습으로 옮기지만, NEW 표시는 처음 포착된 때부터 24시간 동안 남습니다. */
+    /* 상세를 열면 읽음 기준은 지금 모습으로 옮기지만, NEW 표시는 연 날(포착된 날) 하루 동안 남습니다. */
     markTaskSeen(t);
     var idx = ui.imgIndex[t.id] || 0;
     if (idx >= t.images.length) idx = Math.max(0, t.images.length - 1);
@@ -2431,6 +2855,7 @@
         '<div class="d-top">' +
           '<a class="back" href="#/">← 업무 목록</a>' +
           '<div class="d-actions">' +
+            '<button class="btn btn-pin' + (taskPinned(t) ? " on" : "") + '" id="dPinBtn" type="button" data-act="toggle-pin" data-id="' + esc(t.id) + '" aria-pressed="' + taskPinned(t) + '" title="목록 맨 위에 항상 고정">' + (taskPinned(t) ? "📌 고정됨" : "📌 고정") + '</button>' +
             '<button class="btn btn-ghost" data-act="edit-task">정보 수정</button>' +
             '<button class="btn btn-ghost danger" data-act="del-task">삭제</button>' +
           "</div>" +
@@ -2439,13 +2864,14 @@
           '<div class="d-chips" id="dChips">' +
             deptBadge(t.dept) + '<span class="cat">' + esc(t.cat) + "</span>" +
             '<span class="badge ' + S_CLASS[t.status] + '">' + esc(t.status) + "</span>" +
-            ddayFor(t) +
+            pinBadgeHTML(t) + ddayFor(t) +
           "</div>" +
           "<h1>" + esc(t.title) + "</h1>" +
           '<p class="d-meta">' + (t.memo ? esc(t.memo) : "요청 " + (fmtShort(t.req) || "-") + " · 목표 " + (fmtShort(t.due) || "미정")) + "</p>" +
         "</div>" +
         '<div class="review">' +
           '<div class="col-l">' +
+            '<section class="panel share-panel" id="sharePanel" hidden aria-label="최종 공유경로"></section>' +
             '<section class="panel" id="stagePanel" data-drop="stage" aria-label="결과물 이미지"></section>' +
             '<section class="panel" id="refPanel" data-drop="ref" aria-label="참고 자료"></section>' +
             '<section class="panel" id="filePanel" aria-label="첨부 파일"></section>' +
@@ -2457,11 +2883,51 @@
         "</div>" +
       "</section>";
 
+    renderShare(t);
     renderStage(t);
     renderRefs(t);
     renderFilePanel(t);
     renderStatus(t);
     renderThread(t);
+  }
+
+  /* 📂 최종 공유경로 — 비어 있는 업무에서는 완전히 숨기고, 있을 때만 무대 위에 크게 보여 줍니다. */
+  function renderShare(t) {
+    var el = document.getElementById("sharePanel");
+    if (!el) return;
+    var p = taskPath(t);
+    if (!p) { el.hidden = true; el.innerHTML = ""; return; }
+    el.hidden = false;
+    el.innerHTML = '' +
+      '<div class="share-head">' +
+        '<span class="share-ico" aria-hidden="true">📂</span>' +
+        '<b>최종 공유경로</b>' +
+        '<span class="share-tools">' +
+          (isHttpPath(p) ? '<a class="btn btn-sm share-open" href="' + esc(p) + '" target="_blank" rel="noopener noreferrer">열기 ↗</a>' : "") +
+          '<button type="button" class="btn btn-sm btn-dark" data-act="copy-path" data-id="' + esc(t.id) + '" title="최종 공유경로 복사">📋 복사</button>' +
+        '</span>' +
+      '</div>' +
+      '<div class="share-path" title="최종 공유경로">' + esc(p) + "</div>";
+  }
+  function refreshPinUI(t) {
+    if (!t) return;
+    var on = taskPinned(t);
+    var b = document.getElementById("dPinBtn");
+    if (b) {
+      b.className = "btn btn-pin" + (on ? " on" : "");
+      b.setAttribute("aria-pressed", String(on));
+      b.textContent = on ? "📌 고정됨" : "📌 고정";
+    }
+    refreshChips(t);
+  }
+  function togglePin(id) {
+    var t = getTask(id);
+    if (!t) return;
+    var on = !taskPinned(t);
+    setTaskMeta(id, { pin: on });
+    if (parseRoute().view === "detail" && currentTask() === t) refreshPinUI(t);
+    else if (document.getElementById("cardList")) renderList();
+    toast(on ? "📌 맨 위에 고정했어요 · 정렬 순서와 상관없이 맨 위에 남아요" : "고정을 풀었어요");
   }
 
   function renderStage(t) {
@@ -2645,7 +3111,7 @@
     var el = document.getElementById("dChips");
     if (!el) return;
     el.innerHTML = deptBadge(t.dept) + '<span class="cat">' + esc(t.cat) + "</span>" +
-      '<span class="badge ' + S_CLASS[t.status] + '">' + esc(t.status) + "</span>" + ddayFor(t);
+      '<span class="badge ' + S_CLASS[t.status] + '">' + esc(t.status) + "</span>" + pinBadgeHTML(t) + ddayFor(t);
   }
 
   /* ── 댓글 ─────────────────────────────────── */
@@ -4282,6 +4748,7 @@
       req: todayISO(), due: addDaysISO(7), memo: "",
       assignee: DEPT_PERSON[startDept] || "", requester: ""
     };
+    var mt = editing ? (tmetaOf(task.id) || { pin: 0, path: "" }) : { pin: 0, path: "" };
 
     document.getElementById("modalRoot").innerHTML = '' +
       '<div class="modal-bg" data-act="modal-bg">' +
@@ -4308,6 +4775,13 @@
             '<label class="f"><span>설명 <i>선택</i></span>' +
               '<textarea name="memo" rows="2" placeholder="사이즈, 수량, 참고 사항">' + esc(t.memo || "") + "</textarea>" +
             "</label>" +
+            '<label class="f"><span>📂 최종 파일 경로 (공유경로) <i>선택</i></span>' +
+              '<input type="text" name="sharePath" maxlength="500" autocomplete="off" placeholder="예) \\\\192.168.23.4\\gjg\\... 또는 https://..." value="' + esc(mt.path || "") + '">' +
+              '<span class="field-help">사내 공유폴더 경로나 최종 드라이브·웹 링크를 적어 두면 상세 맨 위와 카드에 📋 복사 버튼과 함께 눈에 띄게 보여요. 비워 두면 숨김.</span>' +
+            "</label>" +
+            '<div class="f"><span>📌 상단 고정 <i>선택</i></span>' +
+              '<label class="pin-check"><input type="checkbox" name="pinned"' + (mt.pin ? " checked" : "") + '> 목록 맨 위에 항상 고정</label>' +
+            "</div>" +
             (editing
               ? '<p class="m-note">결과물·시안 이미지와 참고 자료는 상세 화면에서 바로 올리고 지울 수 있어요.</p>'
               : '<div class="f"><span>결과물·시안 이미지 <i>선택 · 여러 장</i></span>' +
@@ -4372,8 +4846,89 @@
     }
     ui.sched = null;
     ui.expo = null;
+    ui.noticeOpen = false;
     modalCtx = null;
     document.getElementById("modalRoot").innerHTML = "";
+  }
+
+  /* ── 📢 상단 한 줄 공지 설정 모달 ───────────────── */
+  function openNoticeModal() {
+    var n = noticeData();
+    ui.noticeOpen = true;
+    document.getElementById("modalRoot").innerHTML = '' +
+      '<div class="modal-bg" data-act="modal-bg">' +
+        '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">' +
+          '<div class="m-head"><h2 id="noticeTitle">📢 상단 공지 설정</h2>' +
+            '<button class="btn btn-icon" data-act="close-modal" aria-label="닫기">✕</button></div>' +
+          '<form id="noticeForm" novalidate>' +
+            '<div class="f"><span>공지 문구 <i>한 줄 · 최대 200자</i></span>' +
+              '<textarea name="noticeText" rows="3" maxlength="200" placeholder="예) 오늘 15시 전까지 시안 컨펌 부탁드립니다.">' + esc(n.text || "") + '</textarea>' +
+              '<span class="field-help">비워 두고 저장하면 공지 바가 사라져요. 비밀번호를 아는 팀원 모두의 화면에 함께 보입니다.</span>' +
+            '</div>' +
+            '<div class="m-foot">' +
+              '<button type="button" class="btn btn-ghost danger" data-act="notice-clear">공지 지우기</button>' +
+              '<span style="flex:1"></span>' +
+              '<button type="button" class="btn btn-ghost" data-act="close-modal">취소</button>' +
+              '<button type="submit" class="btn btn-dark">공지 올리기</button>' +
+            '</div>' +
+          '</form>' +
+        '</div>' +
+      '</div>';
+    var ta = document.querySelector('#noticeForm textarea[name="noticeText"]');
+    if (ta) setTimeout(function () { ta.focus(); }, 30);
+  }
+  function renderNoticeBar() {
+    var bar = document.getElementById("noticeBar");
+    if (!bar) return;
+    var n = noticeData();
+    var text = String(n.text || "").trim();
+    var reopen = document.getElementById("btnNotice");
+    if (!text) {
+      bar.hidden = true;
+      if (reopen) reopen.hidden = true;
+      return;
+    }
+    var collapsed = noticeSeen.sig === noticeSig(n);
+    var tEl = document.getElementById("noticeText");
+    if (tEl) { tEl.textContent = text; tEl.title = text; }
+    var wEl = document.getElementById("noticeWhen");
+    if (wEl) wEl.textContent = n.at ? fmtTime(n.at) : "";
+    bar.hidden = collapsed;
+    if (reopen) reopen.hidden = !collapsed;
+  }
+  function submitNoticeForm(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (!ui.noticeOpen) return;
+    var f = document.getElementById("noticeForm");
+    if (!f) return;
+    var text = String((f.elements["noticeText"] && f.elements["noticeText"].value) || "").replace(/\s+/g, " ").trim().slice(0, NOTICE_MAX);
+    if (!text) { clearNotice(); return; }
+    var n = noticeData();
+    if (text === n.text) {
+      closeModal();
+      toast("바뀐 공지 내용이 없어요.");
+      return;
+    }
+    n.text = text;
+    n.at = new Date().toISOString();
+    persistLocal();
+    saveNoticeSeen("");   /* 새 공지·바뀐 공지는 접어 둔 사람에게도 다시 펼쳐 보입니다. */
+    closeModal();
+    renderNoticeBar();
+    toast("공지를 올렸어요" + (sync.on ? " · 팀원 화면에 함께 보여요" : ""));
+    if (sync.on) pushNotice();
+  }
+  function clearNotice() {
+    var n = noticeData();
+    if (!n.text) { closeModal(); return; }
+    n.text = "";
+    n.at = new Date().toISOString();
+    persistLocal();
+    saveNoticeSeen("");
+    closeModal();
+    renderNoticeBar();
+    toast("공지를 내렸어요.");
+    if (sync.on) pushNotice();
   }
 
   function syncPickState() {
@@ -4487,6 +5042,8 @@
     var memo = (el["memo"].value || "").trim();
     var status = String((el["status"] && el["status"].value) || "").trim() || "작업중";
     if (STATUSES.indexOf(status) < 0) status = "작업중";
+    var sharePath = String((el["sharePath"] && el["sharePath"].value) || "").replace(/\s+/g, " ").trim().slice(0, PATH_MAX);
+    var pinned = !!(el["pinned"] && el["pinned"].checked);
     var now = new Date().toISOString();
 
     if (modalCtx.mode === "edit") {
@@ -4505,6 +5062,7 @@
         delete t.doneAt; markDone(t, null);
       }
       t.files = (modalCtx.files || []).slice();
+      setTaskMeta(t.id, { pin: pinned, path: sharePath });
       save(t); closeModal();
       renderDetail(t);
       toast("업무 정보를 저장했어요." + (status !== prevStatus ? " 상태를 ‘" + status + "’(으)로 바꿨어요." : ""));
@@ -4522,6 +5080,7 @@
     };
     if (status === "완료") { nt.doneAt = now; markDone(nt, now); }
     state.tasks.push(nt);
+    setTaskMeta(nt.id, { pin: pinned, path: sharePath });
     save(nt); closeModal();
     toast("새 업무를 만들었어요. 결과물·시안 이미지를 올려 보세요.");
     go("#/t/" + encodeURIComponent(nt.id));
@@ -4597,7 +5156,7 @@
 
   /* ── 백업 ─────────────────────────────────── */
   function exportBackup() {
-    var data = JSON.stringify({ app: "galleria-design-board", v: 3, savedAt: new Date().toISOString(), tasks: state.tasks, plans: state.plans, expo: state.expo }, null, 1);
+    var data = JSON.stringify({ app: "galleria-design-board", v: 3, savedAt: new Date().toISOString(), tasks: state.tasks, plans: state.plans, expo: state.expo, tmeta: state.tmeta, notice: state.notice }, null, 1);
     var blob = new Blob([data], { type: "application/json" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -4621,6 +5180,8 @@
       state.tasks = data.tasks.map(normalize);
       if (data.plans && typeof data.plans === "object") state.plans = normalizePlans(data.plans);
       if (data.expo) state.expo = normalizeExpo(data.expo);
+      if (data.tmeta) state.tmeta = normalizeTmeta(data.tmeta);
+      if (data.notice) state.notice = normalizeNotice(data.notice);
       markAllSeen();
       persistLocal();
       if (sync.on) {
@@ -4630,6 +5191,8 @@
           if (lp && ((lp.files && lp.files.length) || (lp.links && lp.links.length) || lp.title || lp.note)) pushPlan(d);
         });
         if (state.expo && state.expo.items && state.expo.items.length) pushExpo();
+        if (Object.keys(tmetaData().items).length) pushTMeta(true);
+        if (state.notice && state.notice.text) pushNotice();
       }
       location.hash = "#/";
       render();
@@ -4648,6 +5211,9 @@
     if (!confirm("처음 상태로 되돌릴까요?\n올린 이미지와 댓글이 모두 사라집니다.")) return;
     state.tasks = seed();
     state.plans = {};
+    state.tmeta = defaultTmeta();
+    state.notice = defaultNotice();
+    saveNoticeSeen("");
     ui.imgIndex = {};
     markAllSeen();
     persistLocal();
@@ -4675,7 +5241,7 @@
     closePop();
     if (preview) closePreview();
     if (ui.lb) closeLightbox();
-    if (ui.plan || ui.sched || ui.expo || modalCtx) closeModal();
+    if (ui.plan || ui.sched || ui.expo || modalCtx || ui.noticeOpen) closeModal();
     ui.lastView = "";
     if (location.hash && location.hash !== "#/" && location.hash !== "#") {
       location.hash = "#/";   /* hashchange → render() */
@@ -4692,10 +5258,14 @@
     try { closePop(); } catch (e) {}
     try { if (preview) closePreview(); } catch (e) {}
     try { if (ui.lb) closeLightbox(); } catch (e) {}
-    try { if (ui.plan || ui.sched || ui.expo || modalCtx) closeModal(); } catch (e) {}
+    try { if (ui.plan || ui.sched || ui.expo || modalCtx || ui.noticeOpen) closeModal(); } catch (e) {}
   };
-  /* 다시 비밀번호를 통과했을 때: 잠겨 있는 동안 24시간이 지난 NEW 배지가 있으면 바로 정리합니다. */
+  /* 다시 비밀번호를 통과했을 때: 잠겨 있는 동안 날짜가 바뀐 NEW 배지가 있으면 바로 정리합니다. */
   window.__gbOnUnlock = function () { refreshNewBadgesIfNeeded(); };
+  /* 헤더의 '연장'을 누르면 잠금 시각이 4시간 뒤로 다시 잡힙니다. */
+  window.__gbOnExtend = function () {
+    try { toast("⏱ 세션 시간을 4시간 연장했어요 · 남은 시간이 4:00:00으로 다시 시작됩니다"); } catch (e) {}
+  };
 
   document.addEventListener("click", function (e) {
     if (!e.target.closest(".pop-wrap")) closePop();
@@ -4710,6 +5280,33 @@
       case "open-plans": closePop(); openPlanModal(); break;
       case "open-schedule": closePop(); openSchedModal("cal"); break;
       case "open-expo": closePop(); openSchedModal("expo"); break;
+
+      /* 📌 고정핀 · 📂 최종 공유경로 복사 */
+      case "toggle-pin":
+        var pinId = el.getAttribute("data-id") || (t && t.id);
+        if (pinId) togglePin(pinId);
+        break;
+      case "copy-path":
+        var cpId = el.getAttribute("data-id") || (t && t.id);
+        var cpTask = cpId ? getTask(cpId) : null;
+        var cpVal = cpTask ? taskPath(cpTask) : "";
+        if (!cpVal) { toast("복사할 공유경로가 없어요."); break; }
+        copyText(cpVal).then(function (ok) {
+          toast(ok ? "📋 최종 공유경로를 복사했어요" : "복사하지 못했어요 · 경로를 길게 눌러 직접 복사해 주세요");
+        });
+        break;
+
+      /* 📢 상단 한 줄 공지 바 */
+      case "notice-collapse":
+        saveNoticeSeen(noticeSig(noticeData()));
+        renderNoticeBar();
+        break;
+      case "notice-open":
+        saveNoticeSeen("");
+        renderNoticeBar();
+        break;
+      case "notice-edit": closePop(); openNoticeModal(); break;
+      case "notice-clear": clearNotice(); break;
       case "filter":
         var fk = el.getAttribute("data-filter");
         if (fk === "완료") { state.mode = "archive"; state.filter = "전체"; }
@@ -5038,6 +5635,7 @@
     var f = e.target;
     if (f.id === "composer") { e.preventDefault(); addComment(); }
     else if (f.id === "taskForm") { submitTaskForm(e); }
+    else if (f.id === "noticeForm") { submitNoticeForm(e); }
     else if (f.id === "refLinkForm") { e.preventDefault(); addRefLink(); }
     else if (f.id === "fileLinkForm") { e.preventDefault(); addTaskFileLink(); }
     else if (f.id === "planLinkForm") { e.preventDefault(); addPlanLink(); }
@@ -5088,6 +5686,7 @@
       if (ui.lb) { closeLightbox(); return; }
       if (ui.plan) { closeModal(); return; }
       if (ui.sched) { closeModal(); return; }
+      if (ui.noticeOpen) { closeModal(); return; }
       if (modalCtx) { closeModal(); return; }
       closePop();
     }
@@ -5155,6 +5754,7 @@
     var r = parseRoute();
     var key = r.view + ":" + (r.id || "");
     if (key !== ui.lastView) { window.scrollTo(0, 0); ui.lastView = key; }
+    renderNoticeBar();
     if (r.view === "detail") {
       var t = getTask(r.id);
       if (!t) { location.hash = "#/"; return; }
@@ -5183,6 +5783,7 @@
   loadSeen();
   loadDoneStamps();
   loadAutoPref();
+  loadNoticeSeen();
   loadSyncPref();
   load();
   if (!sync.on) initSeenIfNeeded();
