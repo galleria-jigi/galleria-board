@@ -52,7 +52,9 @@
     border-bottom:1px solid var(--line);
   }
   .bar-in{height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0;cursor:pointer;border-radius:9px;padding:3px 5px;margin:-3px -5px;transition:background .14s}
+  .brand:hover{background:#F1F3F6}
+  .brand:focus-visible{outline:2px solid #94A3B8;outline-offset:2px}
   .mark{
     flex:0 0 auto;width:28px;height:28px;border-radius:9px;background:var(--ink);color:#fff;
     display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:-.02em;
@@ -881,7 +883,7 @@
   <form class="lock-card" id="lockForm" novalidate>
     <div class="lock-mark" aria-hidden="true">🔒</div>
     <h1 id="lockTitle">🔒 갤러리아지기 업무 및 프로젝트 관리</h1>
-    <p class="lock-sub">사내 접속 비밀번호를 입력해 주세요</p>
+    <p class="lock-sub" id="lockSub">사내 접속 비밀번호를 입력해 주세요</p>
     <div class="lock-field">
       <label class="sr" for="lockInput">사내 접속 비밀번호</label>
       <input id="lockInput" name="passcode" type="password" inputmode="text"
@@ -897,26 +899,92 @@
 <script>
 /* ── 사내 접속 비밀번호 잠금 ─────────────────────
    입력값을 salt와 붙여 SHA-256 hex로 만들고, HTML에 심어 둔 기대값과 비교합니다.
-   통과하면 그 해시를 localStorage에 남겨 같은 브라우저에서는 다시 묻지 않습니다. */
+   통과하면 그 해시와 통과 시각(at)을 localStorage에 남깁니다.
+   보안을 위해 통과한 뒤 4시간이 지나면 자동으로 다시 잠그고 비밀번호를 묻습니다. */
 (function () {
   "use strict";
   var AUTH_KEY = "galleria-board-auth-v1";
   var SALT = "galleria-board-v1|";
   var EXPECT = "71ec1f907d9a7b69f7580198ed14a89812bf4815ff95aa7c0c14d1bd06528329";
+  var TTL_MS = 4 * 60 * 60 * 1000;   /* 비밀번호 통과 후 다시 잠기기까지 4시간 */
+  var CHECK_MS = 30 * 1000;          /* 화면을 켜 둔 채 있어도 30초마다 만료 확인 */
 
-  function unlock() {
+  var unlockedAt = 0;
+  var expiryTimer = null;
+
+  var form = document.getElementById("lockForm");
+  var input = document.getElementById("lockInput");
+  var btn = document.getElementById("lockBtn");
+  var err = document.getElementById("lockErr");
+  var sub = document.getElementById("lockSub");
+
+  function setSub(msg) { if (sub) sub.textContent = msg; }
+
+  /* 저장된 통과 기록 { v:2, hash, at }. 시각이 없는 예전 버전의 해시 문자열은 만료로 봅니다. */
+  function readToken() {
+    var raw = "";
+    try { raw = localStorage.getItem(AUTH_KEY) || ""; } catch (e) { return { state: "none" }; }
+    if (!raw) return { state: "none" };
+    if (raw.charAt(0) !== "{") return { state: "legacy" };
+    try {
+      var d = JSON.parse(raw);
+      if (!d || d.hash !== EXPECT || typeof d.at !== "number" || !isFinite(d.at) || d.at <= 0) return { state: "invalid" };
+      if (Date.now() - d.at >= TTL_MS) return { state: "expired", at: d.at };
+      return { state: "valid", at: d.at };
+    } catch (e) { return { state: "invalid" }; }
+  }
+  function clearToken() { try { localStorage.removeItem(AUTH_KEY); } catch (e) {} }
+  function writeToken(hash, at) {
+    try { localStorage.setItem(AUTH_KEY, JSON.stringify({ v: 2, hash: hash, at: at })); return true; } catch (e) { return false; }
+  }
+
+  function unlock(at) {
+    unlockedAt = (typeof at === "number" && at > 0) ? at : Date.now();
     try { document.documentElement.classList.remove("gb-locked"); } catch (e) {}
     var gate = document.getElementById("lockGate");
     if (gate) gate.setAttribute("hidden", "");
     document.documentElement.setAttribute("data-gb-auth", "1");
+    document.documentElement.setAttribute("data-gb-auth-at", String(unlockedAt));
+    document.documentElement.setAttribute("data-gb-auth-exp", String(unlockedAt + TTL_MS));
+    if (btn) btn.disabled = false;
+    if (err) err.hidden = true;
+    setSub("사내 접속 비밀번호를 입력해 주세요");
+    scheduleExpiry();
+    if (typeof window.__gbOnUnlock === "function") { try { window.__gbOnUnlock(); } catch (e) {} }
   }
 
-  function storedHash() {
-    try { return localStorage.getItem(AUTH_KEY) || ""; } catch (e) { return ""; }
+  function lock(auto) {
+    unlockedAt = 0;
+    clearToken();
+    try { document.documentElement.classList.add("gb-locked"); } catch (e) {}
+    try {
+      document.documentElement.removeAttribute("data-gb-auth");
+      document.documentElement.removeAttribute("data-gb-auth-at");
+      document.documentElement.removeAttribute("data-gb-auth-exp");
+    } catch (e) {}
+    var gate = document.getElementById("lockGate");
+    if (gate) gate.removeAttribute("hidden");
+    if (expiryTimer) { clearTimeout(expiryTimer); expiryTimer = null; }
+    setSub(auto ? "접속한 지 4시간이 지나 다시 잠겼어요. 사내 접속 비밀번호를 입력해 주세요" : "사내 접속 비밀번호를 입력해 주세요");
+    if (btn) btn.disabled = false;
+    if (err) err.hidden = true;
+    if (input) { try { input.value = ""; } catch (e) {} }
+    if (typeof window.__gbOnLock === "function") { try { window.__gbOnLock(); } catch (e) {} }
+    if (input) { try { input.focus(); } catch (e) {} }
   }
 
-  /* 이미 통과한 브라우저면 잠금 화면 없이 바로 엽니다. */
-  if (EXPECT && storedHash() === EXPECT) { unlock(); return; }
+  function checkExpiry() {
+    if (!unlockedAt) return;
+    if (Date.now() - unlockedAt >= TTL_MS) lock(true);
+  }
+
+  function scheduleExpiry() {
+    if (expiryTimer) { clearTimeout(expiryTimer); expiryTimer = null; }
+    if (!unlockedAt) return;
+    var left = unlockedAt + TTL_MS - Date.now();
+    if (left <= 0) { lock(true); return; }
+    expiryTimer = setTimeout(function () { expiryTimer = null; checkExpiry(); scheduleExpiry(); }, left + 50);
+  }
 
   function toHex(buf) {
     var b = new Uint8Array(buf), s = "", i;
@@ -932,18 +1000,23 @@
     return Promise.reject(new Error("crypto_unavailable"));
   }
 
-  var form = document.getElementById("lockForm");
-  var input = document.getElementById("lockInput");
-  var btn = document.getElementById("lockBtn");
-  var err = document.getElementById("lockErr");
-
   function showError(msg) {
     if (!err) return;
     if (msg) err.textContent = msg;
     err.hidden = false;
   }
 
-  if (input) { try { input.focus(); } catch (e) {} }
+  /* 이미 통과한 지 4시간이 안 된 브라우저면 잠금 화면 없이 바로 엽니다. */
+  var tok = readToken();
+  if (EXPECT && tok.state === "valid") {
+    unlock(tok.at);
+  } else {
+    if (tok.state === "legacy" || tok.state === "invalid" || tok.state === "expired") clearToken();
+    if (tok.state === "expired" || tok.state === "legacy") {
+      setSub("접속한 지 4시간이 지나 다시 잠겼어요. 사내 접속 비밀번호를 입력해 주세요");
+    }
+    if (input) { try { input.focus(); } catch (e) {} }
+  }
 
   if (form) {
     form.addEventListener("submit", function (ev) {
@@ -959,9 +1032,10 @@
       btn.disabled = true;
       sha256Hex(SALT + value).then(function (hex) {
         if (hex === EXPECT) {
-          try { localStorage.setItem(AUTH_KEY, hex); } catch (e) {}
+          var at = Date.now();
+          writeToken(hex, at);
           try { input.value = ""; } catch (e) {}
-          unlock();
+          unlock(at);
         } else {
           btn.disabled = false;
           input.value = "";
@@ -974,12 +1048,25 @@
       });
     });
   }
+
+  /* 화면을 켜 둔 채 4시간이 지나도 다시 잠급니다. */
+  setInterval(checkExpiry, CHECK_MS);
+  window.addEventListener("focus", checkExpiry);
+  window.addEventListener("pageshow", checkExpiry);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) checkExpiry(); });
+  /* 다른 탭에서 잠그거나 다시 통과하면 이 탭도 함께 맞춥니다. */
+  window.addEventListener("storage", function (e) {
+    if (e.key !== AUTH_KEY && e.key !== null) return;
+    var t = readToken();
+    if (t.state === "valid") { if (!unlockedAt || unlockedAt !== t.at) unlock(t.at); }
+    else if (unlockedAt) lock(true);
+  });
 })();
 </script>
 
 <header class="topbar">
   <div class="wrap bar-in">
-    <a class="brand" href="#/" title="업무 목록">
+    <a class="brand" id="brandHome" href="#/" title="처음 메인 화면으로 (필터 초기화)" aria-label="갤러리아지기 — 처음 메인 화면으로">
       <span class="mark">G</span>
       <span class="bt"><b>갤러리아지기</b><i>업무 및 프로젝트 관리</i></span>
     </a>
@@ -1263,7 +1350,7 @@
 
   /* ── 상태 ─────────────────────────────────── */
   var state = { tasks: [], plans: {}, expo: null, cal: null, filter: "전체", deptFilter: "전체", personFilter: "전체", q: "", author: "이선아", mode: "working" };
-  var ui = { imgIndex: {}, refFormOpen: false, lb: null, lastView: "", plan: null, planLinkOpen: false, expo: null, sched: null };
+  var ui = { imgIndex: {}, refFormOpen: false, lb: null, lastView: "", plan: null, planLinkOpen: false, expo: null, sched: null, newDigest: "" };
 
   /* ── NEW(아직 확인하지 않은 소식) ───────────────
      읽음 상태는 이 브라우저(localStorage)에만 저장합니다. 그래서 다른 사람 PC에서
@@ -1326,9 +1413,80 @@
     });
     persistSeen();
   }
-  function markTaskSeen(t) {
+  /* 새 소식은 한 번 열어 봤다고 바로 사라지지 않고, 처음 포착된 때부터 24시간 동안 유지합니다.
+     · seen.tasks[id].newAt      ← 이번 새 소식을 처음 포착한 시각
+     · seen.tasks[id].hold       ← 그때의 모습(그 뒤 또 바뀌면 24시간을 다시 셈)
+     · seen.tasks[id].holdTags   ← 그때 띄운 배지 문구 (댓글 +1 · 이미지 · 파일 …)
+     카드를 열면 기준 스냅샷(at·sig·img·ref·file·cmt)만 지금 모습으로 옮기고 newAt 은 남깁니다. */
+  var NEW_HOLD_MS = 24 * 60 * 60 * 1000;
+
+  function taskHoldSnap(t) {
+    return {
+      sig: taskSig(t),
+      img: (t.images || []).length,
+      ref: (t.refs || []).length,
+      file: (t.files || []).length,
+      cmt: (t.comments || []).length
+    };
+  }
+  function sameHoldSnap(a, b) {
+    return !!a && !!b && a.sig === b.sig &&
+      (+a.img || 0) === (+b.img || 0) && (+a.ref || 0) === (+b.ref || 0) &&
+      (+a.file || 0) === (+b.file || 0) && (+a.cmt || 0) === (+b.cmt || 0);
+  }
+  function changedTags(t, last) {
+    var tags = [];
+    var nCmt = (t.comments || []).length - (+last.cmt || 0);
+    if (nCmt > 0) tags.push("댓글 +" + nCmt);
+    if ((t.images || []).length > (+last.img || 0)) tags.push("이미지");
+    if ((t.refs || []).length > (+last.ref || 0)) tags.push("참고자료");
+    var nFile = (t.files || []).length - (+last.file || 0);
+    if (nFile > 0) tags.push(nFile > 1 ? "파일 +" + nFile : "파일");
+    if (!tags.length && taskSig(t) !== last.sig) tags.push("업데이트");
+    return tags;
+  }
+  function activeHold(last, now) {
+    return !!(last && typeof last === "object" && last.newAt && typeof last.newAt === "number" &&
+      last.holdTags && last.holdTags.length && (now - last.newAt) < NEW_HOLD_MS);
+  }
+  function markTaskSeen(t, opts) {
     if (!t || !t.id) return;
-    seen.tasks[t.id] = taskSnap(t);
+    var prev = seen.tasks[t.id];
+    var now = Date.now();
+    var snap = taskSnap(t);
+    var cur = { sig: snap.sig, img: snap.img, ref: snap.ref, file: snap.file, cmt: snap.cmt };
+    var own = !!(opts && opts.own);
+    if (own) {
+      /* 내가 방금 올린 업무·이미지·댓글: 기준만 지금 모습으로 옮기고, 이어지는 24시간 표시는 건드리지 않습니다. */
+      if (activeHold(prev, now)) {
+        snap.newAt = prev.newAt;
+        snap.hold = prev.hold || cur;
+        snap.holdTags = prev.holdTags;
+      }
+    } else if (!prev || typeof prev !== "object") {
+      /* 처음 보는 업무: 지금 열어 봤으니 24시간 동안 '새 업무' 표시를 유지합니다. */
+      snap.newAt = now;
+      snap.hold = cur;
+      snap.holdTags = ["새 업무"];
+    } else {
+      var ch = changedTags(t, prev);
+      if (ch.length) {
+        if (activeHold(prev, now) && sameHoldSnap(prev.hold, cur)) {
+          snap.newAt = prev.newAt;
+          snap.hold = prev.hold;
+          snap.holdTags = prev.holdTags;
+        } else {
+          snap.newAt = now;
+          snap.hold = cur;
+          snap.holdTags = ch;
+        }
+      } else if (activeHold(prev, now)) {
+        snap.newAt = prev.newAt;
+        snap.hold = prev.hold || cur;
+        snap.holdTags = prev.holdTags;
+      }
+    }
+    seen.tasks[t.id] = snap;
     persistSeen();
   }
   function markPlanSeen(dept) {
@@ -1350,20 +1508,49 @@
     persistSeen();
   }
 
-  /** 이 업무에 아직 확인하지 않은 변화가 있으면 { tags:[...] }, 없으면 null */
+  /** 이 업무에 아직 확인하지 않은 변화가 있거나, 본 뒤 24시간이 지나지 않은 새 소식이 있으면 { tags:[...] }, 없으면 null */
   function taskChanges(t) {
     if (!t || !t.id || !seen.inited) return null;
     var last = seen.tasks[t.id];
     if (!last || typeof last !== "object") return { tags: ["새 업무"] };
-    var tags = [];
-    var nCmt = (t.comments || []).length - (+last.cmt || 0);
-    if (nCmt > 0) tags.push("댓글 +" + nCmt);
-    if ((t.images || []).length > (+last.img || 0)) tags.push("이미지");
-    if ((t.refs || []).length > (+last.ref || 0)) tags.push("참고자료");
-    var nFile = (t.files || []).length - (+last.file || 0);
-    if (nFile > 0) tags.push(nFile > 1 ? "파일 +" + nFile : "파일");
-    if (!tags.length && taskSig(t) !== last.sig) tags.push("업데이트");
-    return tags.length ? { tags: tags } : null;
+    var now = Date.now();
+    var tags = changedTags(t, last);
+    if (tags.length) {
+      var cur = taskHoldSnap(t);
+      /* 아직 안 열어 본 변화: 처음 포착한 때를 적어 두고, 24시간 안에 또 바뀌면 24시간을 다시 셉니다. */
+      if (!(activeHold(last, now) && sameHoldSnap(last.hold, cur))) {
+        last.newAt = now;
+        last.hold = cur;
+        last.holdTags = tags.slice();
+        persistSeen();
+      }
+      return { tags: tags };
+    }
+    if (activeHold(last, now)) return { tags: last.holdTags.slice() };
+    return null;
+  }
+
+  /** 지금 화면에 떠 있어야 할 NEW 배지 목록을 문자열로 요약합니다(만료로 바뀌었는지 틱에서 비교용). */
+  function newDigest() {
+    var parts = [];
+    state.tasks.forEach(function (t) {
+      var ch = taskChanges(t);
+      if (ch) parts.push(t.id + ":" + ch.tags.join("|"));
+    });
+    DEPTS.forEach(function (d) { if (planChanges(d)) parts.push("plan:" + d); });
+    return parts.join(";");
+  }
+  /* 24시간이 지나 NEW 배지가 사라졌는데 화면이 그대로면 한 번 다시 그려 줍니다. */
+  function refreshNewBadgesIfNeeded() {
+    if (document.documentElement.classList.contains("gb-locked")) return;
+    if (modalCtx || ui.plan || ui.sched || ui.lb || ui.expo || preview) return;
+    if (parseRoute().view !== "board") return;
+    var ae = document.activeElement;
+    if (ae && (/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) || ae.isContentEditable)) return;
+    var dg = newDigest();
+    if (dg === ui.newDigest) return;
+    ui.newDigest = dg;
+    renderBoard();
   }
   function unseenCount() {
     var n = 0;
@@ -1870,8 +2057,8 @@
 
   function save(task) {
     var t = task || currentTask();
-    /* 내가 방금 올린 업무·이미지·댓글은 내 화면에서 NEW 로 뜨지 않도록 바로 읽음 처리합니다. */
-    if (t) markTaskSeen(t);
+    /* 내가 방금 올린 업무·이미지·댓글은 내 화면에서 NEW 로 뜨지 않도록 바로 읽음 처리합니다(진행 중인 24시간 표시는 유지). */
+    if (t) markTaskSeen(t, { own: true });
     persistLocal();
     if (!sync.on) { renderSyncState("저장됨"); return; }
     if (t) queueSync(t); else renderSyncState();
@@ -2227,12 +2414,13 @@
       "</section>";
 
     renderList();
+    ui.newDigest = newDigest();
   }
 
   /* ── 상세 렌더 ─────────────────────────────── */
   function renderDetail(t) {
     if (!t) { location.hash = "#/"; return; }
-    /* 상세를 열면 그 업무의 NEW 배지가 사라집니다(이 브라우저에서만). */
+    /* 상세를 열면 읽음 기준은 지금 모습으로 옮기지만, NEW 표시는 처음 포착된 때부터 24시간 동안 남습니다. */
     markTaskSeen(t);
     var idx = ui.imgIndex[t.id] || 0;
     if (idx >= t.images.length) idx = Math.max(0, t.images.length - 1);
@@ -4477,6 +4665,38 @@
     if (btn) btn.setAttribute("aria-expanded", "false");
   }
 
+  /* 좌상단 '갤러리아지기'를 누르면 처음 메인 상태(진행 중 업무 · 부서 전체 · 상태 전체 · 검색 없음)로 돌아갑니다. */
+  function resetToMain() {
+    state.mode = "working";
+    state.filter = "전체";
+    state.deptFilter = "전체";
+    state.personFilter = "전체";
+    state.q = "";
+    closePop();
+    if (preview) closePreview();
+    if (ui.lb) closeLightbox();
+    if (ui.plan || ui.sched || ui.expo || modalCtx) closeModal();
+    ui.lastView = "";
+    if (location.hash && location.hash !== "#/" && location.hash !== "#") {
+      location.hash = "#/";   /* hashchange → render() */
+    } else {
+      render();
+    }
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  var brandHome = document.getElementById("brandHome");
+  if (brandHome) brandHome.addEventListener("click", function (e) { e.preventDefault(); resetToMain(); });
+
+  /* 4시간 만료로 다시 잠길 때: 열려 있던 모달·라이트박스·팝오버를 닫습니다. */
+  window.__gbOnLock = function () {
+    try { closePop(); } catch (e) {}
+    try { if (preview) closePreview(); } catch (e) {}
+    try { if (ui.lb) closeLightbox(); } catch (e) {}
+    try { if (ui.plan || ui.sched || ui.expo || modalCtx) closeModal(); } catch (e) {}
+  };
+  /* 다시 비밀번호를 통과했을 때: 잠겨 있는 동안 24시간이 지난 NEW 배지가 있으면 바로 정리합니다. */
+  window.__gbOnUnlock = function () { refreshNewBadgesIfNeeded(); };
+
   document.addEventListener("click", function (e) {
     if (!e.target.closest(".pop-wrap")) closePop();
 
@@ -4953,9 +5173,12 @@
   /* 탭으로 다시 돌아오면 한 번 확인합니다. */
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) return;
+    refreshNewBadgesIfNeeded();
     if (!auto.on || !sync.on) return;
     if (Date.now() - auto.lastAt > AUTO_MS) autoTick();
   });
+  window.addEventListener("focus", refreshNewBadgesIfNeeded);
+  setInterval(refreshNewBadgesIfNeeded, 60000);
 
   loadSeen();
   loadDoneStamps();
