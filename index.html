@@ -616,7 +616,8 @@
   .c-cal{color:#fff}
   .c-cal.cat-meet{background:#4F46E5}
   .c-cal.cat-off{background:#0E8A6B}
-  .c-cal.cat-out{background:#C2570C}
+  .c-cal.cat-inspect{background:#7E22CE}
+  .c-cal.cat-event{background:#BE185D}
   .c-cal.cat-etc{background:#5B6472}
   .cal-more{font-size:10px;font-weight:700;color:var(--muted);padding-left:3px}
   .sc-sec{display:flex;flex-direction:column;gap:7px}
@@ -629,7 +630,8 @@
   .sc-ev .tag{flex:0 0 auto;display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:5px;font-size:10.5px;font-weight:750;white-space:nowrap}
   .sc-ev .tag.cat-meet{background:#E0E7FF;color:#3730A3}
   .sc-ev .tag.cat-off{background:#D9F5EC;color:#0E6B55}
-  .sc-ev .tag.cat-out{background:#FDEBD9;color:#9A4508}
+  .sc-ev .tag.cat-inspect{background:#EDE9FE;color:#5B21B6}
+  .sc-ev .tag.cat-event{background:#FCE7F3;color:#9D174D}
   .sc-ev .tag.cat-etc{background:#E9ECF1;color:#4B5563}
   .sc-ev .tag.tg-meet{background:#EEF2FF;color:#3730A3}
   .sc-ev .tag.tg-task{background:#F1F4F8;color:#334155}
@@ -4024,8 +4026,8 @@
      · 내부 일정은 시트 '연간계획' 탭의 department="내부캘린더" 한 줄에 CAL_TAG JSON 으로 저장 */
   var CAL_DEPT = "내부캘린더";
   var CAL_TAG = "@@CAL_V1@@";
-  var CAL_CATS = ["회의", "연차", "외근", "기타"];
-  var CAL_CAT_CLASS = { "회의": "cat-meet", "연차": "cat-off", "외근": "cat-out", "기타": "cat-etc" };
+  var CAL_CATS = ["회의", "연차", "미팅/감리", "행사", "기타"];
+  var CAL_CAT_CLASS = { "회의": "cat-meet", "연차": "cat-off", "미팅/감리": "cat-inspect", "행사": "cat-event", "기타": "cat-etc" };
   var WD_LABEL = ["일", "월", "화", "수", "목", "금", "토"];
   var WEEK_MEETING = { time: "10:00", title: "주간정기회의" };
   var WEEK_MEETING_DAY = 2; /* 화요일 — 매주 이 날 오전 10시에 자동 고정 */
@@ -4283,7 +4285,7 @@
         '<label class="f"><span>종료일 <i>선택</i></span><input id="calEnd" type="date" value="' + esc(it.end && it.end !== it.start ? it.end : "") + '"></label>' +
         '<label class="f"><span>시간 <i>선택</i></span><input id="calTime" type="time" value="' + esc(it.time) + '"></label>' +
       "</div>" +
-      '<label class="f"><span>일정 이름 <i>필수</i></span><input id="calTitle" type="text" maxlength="60" placeholder="예) 오후 반차 · 거래처 미팅" value="' + esc(it.title) + '"></label>' +
+      '<label class="f"><span>일정 이름 <i>필수</i></span><input id="calTitle" type="text" maxlength="60" placeholder="예) 오후 반차 · 거래처 미팅 · 현장 감리" value="' + esc(it.title) + '"></label>' +
       '<label class="f"><span>메모 <i>선택</i></span><input id="calMemo" type="text" maxlength="120" placeholder="예) 오후 2시 본사 방문" value="' + esc(it.memo) + '"></label>' +
       '<div class="sc-actions">' +
         '<button type="button" class="btn btn-sm" data-act="cal-cancel">취소</button>' +
@@ -4319,7 +4321,7 @@
     var form = s.calFormOpen ? calFormHTML(iso) : "";
     var list = evs.length
       ? evs.map(calDayRowHTML).join("")
-      : '<li class="sc-empty" style="list-style:none">이 날은 등록된 일정이 없어요. ＋ 이 날 일정 추가로 회의 · 연차 · 외근 등을 넣어 둘 수 있어요.</li>';
+      : '<li class="sc-empty" style="list-style:none">이 날은 등록된 일정이 없어요. ＋ 이 날 일정 추가로 회의 · 연차 · 미팅/감리 · 행사 등을 넣어 둘 수 있어요.</li>';
     return '<div class="sc-sec sc-daypanel">' + head + form + '<ul class="sc-evlist">' + list + "</ul></div>";
   }
 
@@ -4436,7 +4438,7 @@
         '<span class="sc-lg"><i style="background:#4F46E5"></i>주간정기회의(화)</span>' +
         '<span class="sc-lg"><i style="background:#64748B"></i>업무 마감일</span>' +
         '<span class="sc-lg"><i style="background:#E08A1E"></i>🎪 전시회</span>' +
-        '<span class="sc-lg"><i style="background:#0E8A6B"></i>회의·연차·외근·기타(내부)</span>' +
+        '<span class="sc-lg"><i style="background:#4F46E5"></i><i style="background:#0E8A6B"></i><i style="background:#7E22CE"></i><i style="background:#BE185D"></i><i style="background:#5B6472"></i>회의·연차·미팅/감리·행사·기타(내부)</span>' +
       "</div>" +
     "</div>";
 
