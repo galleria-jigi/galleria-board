@@ -567,9 +567,20 @@
   .sc-ym{font-size:16px;font-weight:750;letter-spacing:-.02em;color:var(--ink);min-width:104px;text-align:center;font-variant-numeric:tabular-nums}
   .sc-nbtn{width:30px;height:30px;border-radius:8px;border:1px solid #D6DAE1;background:#fff;font-size:15px;line-height:1;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center}
   .sc-nbtn:hover{border-color:var(--ink);color:var(--ink)}
+  .sc-tools{display:flex;align-items:center;justify-content:flex-end;gap:5px 12px;flex-wrap:wrap;min-width:0}
   .sc-legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--muted);align-items:center}
   .sc-lg{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
   .sc-lg i{width:8px;height:8px;border-radius:3px;display:inline-block;flex:0 0 auto}
+  .sc-lg.sc-lg-due i.lg-due{background:#FFF1D6;border:1px dashed #C9851A;border-radius:2px;width:9px;height:9px}
+  .sc-tools.is-due-off .sc-lg.sc-lg-due{opacity:.42;text-decoration:line-through}
+  .sc-due-toggle{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px 0 7px;border:1px solid #D6DAE1;border-radius:99px;background:#fff;font-size:11px;font-weight:700;color:var(--ink-2);cursor:pointer;user-select:none;white-space:nowrap;transition:border-color .14s,background .14s}
+  .sc-due-toggle:hover{border-color:#C9851A;background:#FFFBF3}
+  .sc-due-toggle input{appearance:none;-webkit-appearance:none;position:relative;flex:0 0 auto;width:26px;height:15px;margin:0;border-radius:99px;background:#CBD2DC;cursor:pointer;transition:background .15s}
+  .sc-due-toggle input::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s}
+  .sc-due-toggle input:checked{background:#D97706}
+  .sc-due-toggle input:checked::after{transform:translateX(11px)}
+  .sc-due-toggle input:focus-visible{outline:2px solid #D97706;outline-offset:2px}
+  .sc-due-toggle.is-off{color:var(--muted)}
   .cal-move-note{margin:0;padding:7px 10px;border:1px solid #D5DBF7;background:#F5F7FF;border-radius:10px;font-size:11.5px;line-height:1.55;color:#3730A3}
   .cal-move-note b{font-weight:750}
   .cal-move-note i{font-style:normal;color:#6B7280}
@@ -606,12 +617,12 @@
   .cal-chip .tm{font-weight:600;opacity:.75;font-variant-numeric:tabular-nums;flex:0 0 auto}
   .cal-chip:hover{filter:brightness(.97)}
   .c-meet{background:#EEF2FF;color:#3730A3}
-  .c-task{background:#EEF1F5;color:#334155}
-  .c-task.d0{background:#EEF2FF;color:#4338CA}
-  .c-task.d1{background:#E6F7F3;color:#0F766E}
-  .c-task.d2{background:#FFF4E5;color:#B45309}
-  .c-task.d3{background:#F5ECFF;color:#7E22CE}
-  .c-task.is-hold{opacity:.6}
+  /* 작업 마감일 칩 — 내부 일정(꽉 찬 색)·주간회의(연보라)·전시회(주황 테두리)와 구분되도록
+     앰버 점선 테두리 + '마감' 배지 */
+  .c-task{background:#FFF7E8;color:#8A4B08;border:1px dashed #D99A2B;font-weight:700;gap:3px;padding:0 4px}
+  .c-task .due-b{flex:0 0 auto;display:inline-flex;align-items:center;height:13px;padding:0 3px;border-radius:3px;background:#D97706;color:#fff;font-size:8.5px;font-weight:800;letter-spacing:.02em;line-height:1}
+  .c-task:hover{background:#FFF1D6;border-color:#C9851A}
+  .c-task.is-hold{opacity:.62}
   .c-expo{background:#FFF3E0;color:#9A4A06;border:1px solid #F6DDB8}
   .c-cal{color:#fff}
   .c-cal.cat-meet{background:#4F46E5}
@@ -634,7 +645,8 @@
   .sc-ev .tag.cat-event{background:#FCE7F3;color:#9D174D}
   .sc-ev .tag.cat-etc{background:#E9ECF1;color:#4B5563}
   .sc-ev .tag.tg-meet{background:#EEF2FF;color:#3730A3}
-  .sc-ev .tag.tg-task{background:#F1F4F8;color:#334155}
+  .sc-ev .tag.tg-task{background:#FFF1D6;color:#8A4B08;border:1px solid #F0D096}
+  .sc-ev.sc-ev-task{box-shadow:inset 3px 0 0 #D97706}
   .sc-ev .tag.tg-expo{background:#FFF3E0;color:#9A4A06}
   .sc-ev .evmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
   .sc-ev .evmain b{font-size:12.5px;font-weight:650;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -868,7 +880,10 @@
     .cal-chip{width:7px;min-width:7px;height:7px;padding:0;border-radius:99px;font-size:0;color:transparent;flex:0 0 auto}
     .cal-chip .tx,.cal-chip .tm{display:none}
     .cal-chip.c-meet{background:#4F46E5}
-    .cal-chip.c-task{background:#64748B}
+    .cal-chip.c-task{width:7px;min-width:7px;height:7px;padding:0;border:0;border-radius:99px;background:#D97706}
+    .cal-chip.c-task .due-b,.cal-chip.c-task .tx{display:none}
+    .sc-tools{width:100%;justify-content:space-between}
+    .sc-due-toggle{height:24px;font-size:10.5px}
     .cal-chip.c-expo{width:auto;height:12px;border:0;background:transparent;font-size:11px;color:inherit}
     .cal-chip.c-expo::before{content:"🎪";font-size:11px;line-height:1}
     .cal-more{display:none}
@@ -4041,6 +4056,16 @@
   var WEEK_MEETING_SKIPS = {
     "2026-12-29": "각자 업무정리"
   };
+  /* 작업 마감일 함께 보기 — 달력 상단 토글. 기본 켜짐, 이 브라우저(localStorage)에 상태를 기억합니다. */
+  var CAL_DUE_KEY = "galleria-design-review-v1-cal-due";
+  var calDuePref = true;
+  function loadCalDuePref() {
+    try { calDuePref = localStorage.getItem(CAL_DUE_KEY) !== "off"; } catch (e) { calDuePref = true; }
+  }
+  function saveCalDuePref() {
+    try { localStorage.setItem(CAL_DUE_KEY, calDuePref ? "on" : "off"); } catch (e) {}
+  }
+  function calDueOn() { return calDuePref !== false; }
   /* 이 날짜에 주간정기회의가 있는지 — 있으면 { moved, from, note }, 없으면 null */
   function weekMeetingOn(iso) {
     if (Object.prototype.hasOwnProperty.call(WEEK_MEETING_MOVES, iso)) return null; /* 옮겨 간 주의 원래 화요일은 빼기 */
@@ -4175,9 +4200,11 @@
     calSorted(calOf().items).forEach(function (it) {
       if (it.start && inISO(iso, it.start, it.end)) out.push({ kind: "cal", item: it });
     });
-    (state.tasks || []).forEach(function (t) {
-      if (t && t.due === iso && t.status !== "완료") out.push({ kind: "task", task: t });
-    });
+    if (calDueOn()) {
+      (state.tasks || []).forEach(function (t) {
+        if (t && t.due === iso && t.status !== "완료") out.push({ kind: "task", task: t });
+      });
+    }
     expoSorted(expoOf().items).forEach(function (it) {
       if (it.start && inISO(iso, it.start, it.end)) out.push({ kind: "expo", expo: it });
     });
@@ -4199,9 +4226,8 @@
     }
     if (en.kind === "task") {
       var t = en.task;
-      var dc = DEPT_CLASS[normDept(t.dept)] || "d0";
-      return '<button type="button" class="cal-chip c-task ' + dc + (t.status === "보류" ? " is-hold" : "") + '" data-act="cal-task" data-id="' + esc(t.id) + '" title="' + esc("업무 마감 · " + normDept(t.dept) + " · " + t.title + " (" + t.status + ")") + '">' +
-        '<span class="tx">' + esc(t.title) + "</span></button>";
+      return '<button type="button" class="cal-chip c-task' + (t.status === "보류" ? " is-hold" : "") + '" data-act="cal-task" data-id="' + esc(t.id) + '" aria-label="' + esc("작업 마감: " + t.title + " (" + t.status + ")") + '" title="' + esc("작업 마감 · " + normDept(t.dept) + " · " + t.title + " (" + t.status + ")") + '">' +
+        '<span class="due-b">마감</span><span class="tx">' + esc(t.title) + "</span></button>";
     }
     var ex = en.expo;
     return '<button type="button" class="cal-chip c-expo" data-act="cal-expo" data-id="' + esc(ex.id) + '" title="' + esc("전시회 · " + ex.name + " (" + expoWhen(ex) + ")") + '">' +
@@ -4255,9 +4281,9 @@
     }
     if (en.kind === "task") {
       var t = en.task;
-      return '<li class="sc-ev"><span class="tag tg-task">업무 마감</span>' +
+      return '<li class="sc-ev sc-ev-task"><span class="tag tg-task">작업 마감</span>' +
         '<div class="evmain"><b>' + esc(t.title) + "</b>" +
-        "<span>" + esc(normDept(t.dept)) + " · " + esc(t.status) + (t.assignee ? " · " + esc(t.assignee) : "") + " · 목표일</span></div>" +
+        "<span>" + esc(normDept(t.dept)) + " · " + esc(t.status) + (t.assignee ? " · " + esc(t.assignee) : "") + " · 마감일</span></div>" +
         '<div class="evact"><button type="button" class="fbtn" data-act="cal-task" data-id="' + esc(t.id) + '">상세 보기 →</button></div></li>';
     }
     var ex = en.expo;
@@ -4303,12 +4329,12 @@
       for (var d = 1; d <= days; d++) {
         var dISO = isoOfDay(p.y, p.m, d);
         if (weekMeetingOn(dISO)) meetN++;
-        (state.tasks || []).forEach(function (t) { if (t.due === dISO && t.status !== "완료") tasks++; });
+        if (calDueOn()) (state.tasks || []).forEach(function (t) { if (t.due === dISO && t.status !== "완료") tasks++; });
         expoOf().items.forEach(function (it) { if (it.start && inISO(dISO, it.start, it.end)) exN[it.id] = true; });
         calOf().items.forEach(function (it) { if (it.start && inISO(dISO, it.start, it.end)) calN++; });
       }
       return '<div class="sc-sec sc-daypanel"><h3>🗓 ' + p.y + "년 " + p.m + "월 한눈에</h3>" +
-        '<p class="ex-sum"><b>주간정기회의 ' + meetN + "회</b><span class=\"sep\">·</span> 업무 마감 <b>" + tasks + "</b>건" +
+        '<p class="ex-sum"><b>주간정기회의 ' + meetN + "회</b><span class=\"sep\">·</span> " + (calDueOn() ? "작업 마감 <b>" + tasks + "</b>건" : "작업 마감 <b>숨김</b>") +
         '<span class="sep">·</span> 전시회 <b>' + Object.keys(exN).length + "</b>건" +
         '<span class="sep">·</span> 내부 일정 <b>' + calN + "</b>건</p>" +
         '<p class="sc-empty">날짜를 누르면 그날 일정을 확인하고 내부 일정을 추가·수정할 수 있어요.</p></div>';
@@ -4427,6 +4453,11 @@
     var cells = "";
     for (var i = 0; i < total; i++) cells += calCellHTML(shiftISO(startIso, i), ym, s.sel, today);
 
+    var dueOn = calDueOn();
+    var dueToggle = '<label class="sc-due-toggle' + (dueOn ? "" : " is-off") + '" title="보드에 있는 진행 중 작업의 마감일을 달력에 함께 표시합니다">' +
+      '<input type="checkbox" id="calDueToggle" role="switch"' + (dueOn ? " checked" : "") + ' aria-label="작업 마감일 함께 보기">' +
+      "<span>작업 마감일 함께 보기</span></label>";
+
     var nav = '<div class="sc-toolbar">' +
       '<div class="sc-nav">' +
         '<button type="button" class="sc-nbtn" data-act="cal-prev" aria-label="이전 달">‹</button>' +
@@ -4434,11 +4465,14 @@
         '<button type="button" class="sc-nbtn" data-act="cal-next" aria-label="다음 달">›</button>' +
         '<button type="button" class="btn btn-sm" data-act="cal-today">오늘</button>' +
       "</div>" +
-      '<div class="sc-legend">' +
-        '<span class="sc-lg"><i style="background:#4F46E5"></i>주간정기회의(화)</span>' +
-        '<span class="sc-lg"><i style="background:#64748B"></i>업무 마감일</span>' +
-        '<span class="sc-lg"><i style="background:#E08A1E"></i>🎪 전시회</span>' +
-        '<span class="sc-lg"><i style="background:#4F46E5"></i><i style="background:#0E8A6B"></i><i style="background:#7E22CE"></i><i style="background:#BE185D"></i><i style="background:#5B6472"></i>회의·연차·미팅/감리·행사·기타(내부)</span>' +
+      '<div class="sc-tools' + (dueOn ? "" : " is-due-off") + '">' +
+        dueToggle +
+        '<div class="sc-legend">' +
+          '<span class="sc-lg"><i style="background:#4F46E5"></i>주간정기회의(화)</span>' +
+          '<span class="sc-lg sc-lg-due"><i class="lg-due"></i>작업 마감</span>' +
+          '<span class="sc-lg"><i style="background:#E08A1E"></i>🎪 전시회</span>' +
+          '<span class="sc-lg"><i style="background:#4F46E5"></i><i style="background:#0E8A6B"></i><i style="background:#7E22CE"></i><i style="background:#BE185D"></i><i style="background:#5B6472"></i>회의·연차·미팅/감리·행사·기타(내부)</span>' +
+        "</div>" +
       "</div>" +
     "</div>";
 
@@ -4536,7 +4570,7 @@
     var head = '<div class="m-head pm-head">' +
       '<div><h2 id="schedTitleH">📆 일정·캘린더</h2>' +
       '<p class="pm-hint" style="margin:2px 0 0">' + (tab === "cal"
-        ? "매주 화요일 주간정기회의 · 업무 마감일 · 전시회 일정이 달력에 자동으로 모이고, 내부 일정은 직접 넣고 고칠 수 있어요."
+        ? "매주 화요일 주간정기회의 · 작업 마감일 · 전시회 일정이 달력에 자동으로 모이고, 내부 일정은 직접 넣고 고칠 수 있어요."
         : "2027년 카페·포장·인쇄 전시회 — 보고, 추가·수정·삭제한 내용이 팀과 함께 저장되고 월간 캘린더에도 바로 뜹니다.") + "</p></div>" +
       '<button class="btn btn-icon" data-act="close-modal" aria-label="닫기">✕</button></div>';
     var tabs = '<div class="pm-tabs" role="tablist" aria-label="일정 보기">' +
@@ -5676,6 +5710,15 @@
       state.personFilter = e.target.value || "전체";
       renderBoard();
     }
+    /* 작업 마감일 함께 보기 토글 — 상태를 기억하고 달력만 바로 다시 그립니다. */
+    if (e.target.id === "calDueToggle") {
+      calDuePref = !!e.target.checked;
+      saveCalDuePref();
+      if (ui.sched) {
+        renderSchedKeepScroll();
+        toast(calDueOn() ? "작업 마감일을 달력에 함께 표시해요." : "작업 마감일을 달력에서 숨겼어요.");
+      }
+    }
     /* 연간계획표 이름·메모는 입력을 마칠 때 저장합니다. (타이핑 중 화면을 다시 그리지 않아요) */
     if (e.target.id === "planTitle" || e.target.id === "planNote") {
       if (stashPlanInputs()) savePlan();
@@ -5785,6 +5828,7 @@
   loadSeen();
   loadDoneStamps();
   loadAutoPref();
+  loadCalDuePref();
   loadNoticeSeen();
   loadSyncPref();
   load();
